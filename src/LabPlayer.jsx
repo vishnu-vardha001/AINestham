@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Stepper from "./Stepper.jsx";
 import TryBoard from "./TryBoard.jsx";
+import DigestTry from "./DigestTry.jsx";
 import PlantGrowth from "./PlantGrowth.jsx";
 import RoadSafety from "./RoadSafety.jsx";
 import LabStage from "./stage/LabStage.jsx";
@@ -22,6 +23,7 @@ function GenericLab({ lab, chrome }) {
   const [picked, setPicked] = useState(null);
   const [score, setScore] = useState(0);
   const [doneQuiz, setDoneQuiz] = useState(false);
+  const [play, setPlay] = useState({});
 
   function go(next) {
     setUnlocked((u) => Math.max(u, next));
@@ -59,8 +61,12 @@ function GenericLab({ lab, chrome }) {
       </div>
 
       <section className="canvas">
-        <LabStage night={lab.id === "space"} camera={lab.id === "space" ? [0, 1.4, 6.8] : [4.6, 2.8, 5.4]}>
-          <TopicScene labId={lab.id} />
+        <LabStage
+          night={lab.id === "space"}
+          camera={lab.id === "organs" ? [2.2, 1.5, 5.6] : lab.id === "space" ? [0, 1.4, 6.8] : [4.6, 2.8, 5.4]}
+          lookAt={lab.id === "organs" ? [0, 1.05, 0] : [0, 0.7, 0]}
+        >
+          <TopicScene labId={lab.id} play={play} onOrgan={(id) => window.dispatchEvent(new CustomEvent("organ-tap", { detail: id }))} />
         </LabStage>
         {step === 0 && (
           <div className="panel">
@@ -86,7 +92,11 @@ function GenericLab({ lab, chrome }) {
 
         {step === 1 && (
           <>
-            <TryBoard spec={lab.try} />
+            {lab.try.kind === "digest" ? (
+              <DigestTry onProgress={setPlay} />
+            ) : (
+              <TryBoard spec={lab.try} onProgress={setPlay} />
+            )}
             <div className="panel">
               <button className="lock" type="button" onClick={() => go(2)}>{t.nextWhy}</button>
             </div>

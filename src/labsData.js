@@ -174,15 +174,8 @@ export const LABS = {
       { q: "The heart", opts: ["Pumps blood", "Stores shoes", "Makes cloth"], a: 0, why: "The heart pumps blood around the body." },
     ],
     try: {
-      kind: "sequence",
-      prompt: "Tap the parts in the order food travels.",
-      items: [
-        { id: "mouth", label: "1 Mouth" },
-        { id: "pipe", label: "2 Food pipe" },
-        { id: "stomach", label: "3 Stomach" },
-        { id: "small", label: "4 Small intestine" },
-        { id: "large", label: "5 Large intestine" },
-      ],
+      kind: "digest",
+      prompt: "Give a bite, then tap organs in the person as food travels.",
     },
   },
   agriculture: {

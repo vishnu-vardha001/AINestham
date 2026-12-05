@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
 
-export default function TryBoard({ spec, onDone }) {
-  if (spec.kind === "sort") return <SortTry spec={spec} onDone={onDone} />;
-  if (spec.kind === "sequence") return <SequenceTry spec={spec} onDone={onDone} />;
-  if (spec.kind === "map") return <MapTry spec={spec} onDone={onDone} />;
-  if (spec.kind === "taps") return <TapsTry spec={spec} onDone={onDone} />;
+export default function TryBoard({ spec, onDone, onProgress }) {
+  if (spec.kind === "sort") return <SortTry spec={spec} onDone={onDone} onProgress={onProgress} />;
+  if (spec.kind === "sequence") return <SequenceTry spec={spec} onDone={onDone} onProgress={onProgress} />;
+  if (spec.kind === "map") return <MapTry spec={spec} onDone={onDone} onProgress={onProgress} />;
+  if (spec.kind === "taps") return <TapsTry spec={spec} onDone={onDone} onProgress={onProgress} />;
   return null;
 }
 
-function SortTry({ spec, onDone }) {
+function SortTry({ spec, onDone, onProgress }) {
   const [pool, setPool] = useState(spec.items);
   const [placed, setPlaced] = useState({});
   const [pick, setPick] = useState(null);
@@ -26,6 +26,7 @@ function SortTry({ spec, onDone }) {
     setPick(null);
     setMsg(ok ? `Yes. ${item.label} belongs in ${spec.bins.find((b) => b.id === binId).label}.` : `Not that box. ${item.label} fits another group. Try a different item, then check Why.`);
     const nextCount = Object.keys(placed).length + 1;
+    onProgress?.({ filled: nextCount });
     if (nextCount >= spec.items.length) onDone?.();
   }
 
@@ -65,7 +66,7 @@ function SortTry({ spec, onDone }) {
   );
 }
 
-function SequenceTry({ spec, onDone }) {
+function SequenceTry({ spec, onDone, onProgress }) {
   const shuffled = useMemo(() => [...spec.items].sort(() => Math.random() - 0.5), [spec.items]);
   const [left, setLeft] = useState(shuffled);
   const [done, setDone] = useState([]);
@@ -81,6 +82,7 @@ function SequenceTry({ spec, onDone }) {
     setDone((current) => [...current, item]);
     setLeft((current) => current.filter((row) => row.id !== item.id));
     const finished = nextIndex + 1 === spec.items.length;
+    onProgress?.({ seq: nextIndex + 1 });
     setMsg(finished ? "That is the full order. Well done." : "Yes. Keep going.");
     if (finished) onDone?.();
   }
@@ -101,7 +103,7 @@ function SequenceTry({ spec, onDone }) {
   );
 }
 
-function MapTry({ spec, onDone }) {
+function MapTry({ spec, onDone, onProgress }) {
   const [pick, setPick] = useState(null);
   const [slots, setSlots] = useState({});
   const [msg, setMsg] = useState(spec.prompt);
@@ -119,6 +121,7 @@ function MapTry({ spec, onDone }) {
     setSlots(next);
     setPick(null);
     setMsg(`Yes. The ${spec.places.find((p) => p.id === id).label} belongs here.`);
+    onProgress?.({ placed: next });
     if (spec.places.every((p) => next[p.id] === p.id)) onDone?.();
   }
 
@@ -145,7 +148,7 @@ function MapTry({ spec, onDone }) {
   );
 }
 
-function TapsTry({ spec, onDone }) {
+function TapsTry({ spec, onDone, onProgress }) {
   const [open, setOpen] = useState(() => spec.taps === 4 ? [true, true, true, true] : Array(spec.taps).fill(true));
   const closed = open.filter((v) => !v).length;
   const saved = closed * 18;
@@ -154,6 +157,7 @@ function TapsTry({ spec, onDone }) {
     setOpen((current) => {
       const next = [...current];
       next[index] = false;
+      onProgress?.({ closed: next.map((isOpen) => !isOpen) });
       if (next.every((v) => !v)) onDone?.();
       return next;
     });

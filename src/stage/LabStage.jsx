@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 
-export default function LabStage({ children, camera = [4.6, 2.8, 5.4], night = false }) {
+export default function LabStage({ children, camera = [4.6, 2.8, 5.4], night = false, lookAt = [0, 0.7, 0] }) {
   return (
     <div className="stage3d">
       <Canvas shadows camera={{ position: camera, fov: 40 }} dpr={[1, 1.6]}>
@@ -24,7 +24,7 @@ export default function LabStage({ children, camera = [4.6, 2.8, 5.4], night = f
           minDistance={3.4}
           maxDistance={11}
           maxPolarAngle={Math.PI / 2.12}
-          target={[0, 0.7, 0]}
+          target={lookAt}
         />
       </Canvas>
       <p className="look">Drag the picture to look around.</p>
