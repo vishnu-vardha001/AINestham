@@ -1,0 +1,135 @@
+import { useState } from "react";
+import Stepper from "./Stepper.jsx";
+import TryBoard from "./TryBoard.jsx";
+import PlantGrowth from "./PlantGrowth.jsx";
+import RoadSafety from "./RoadSafety.jsx";
+import LabStage from "./stage/LabStage.jsx";
+import TopicScene from "./stage/TopicScene.jsx";
+
+export default function LabPlayer({ lab, chrome }) {
+  if (lab.special === "plant") return <PlantGrowth chrome={chrome} />;
+  if (lab.special === "road") return <RoadSafety chrome={chrome} />;
+  return <GenericLab lab={lab} chrome={chrome} />;
+}
+
+function GenericLab({ lab, chrome }) {
+  const { t, goHome, complete } = chrome;
+  const [step, setStep] = useState(0);
+  const [unlocked, setUnlocked] = useState(0);
+  const [guess, setGuess] = useState(null);
+  const [locked, setLocked] = useState(false);
+  const [qIndex, setQIndex] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const [score, setScore] = useState(0);
+  const [doneQuiz, setDoneQuiz] = useState(false);
+
+  function go(next) {
+    setUnlocked((u) => Math.max(u, next));
+    setStep(next);
+  }
+
+  const item = lab.quiz[qIndex];
+
+  function answer(index) {
+    if (picked !== null || doneQuiz) return;
+    setPicked(index);
+    if (index === item.a) setScore((n) => n + 1);
+  }
+
+  function nextQ() {
+    if (picked === null) return;
+    if (qIndex >= lab.quiz.length - 1) {
+      setDoneQuiz(true);
+      complete(lab.id);
+      return;
+    }
+    setQIndex((n) => n + 1);
+    setPicked(null);
+  }
+
+  return (
+    <main className="wrap">
+      <div className="lab-top">
+        <div>
+          <button className="back" type="button" onClick={goHome}>{t.allLabs}</button>
+          <h1>{lab.nick}</h1>
+          <p className="topic">{lab.topic} · {lab.title}</p>
+        </div>
+        <Stepper t={t} step={step} unlocked={unlocked} onStep={setStep} />
+      </div>
+
+      <section className="canvas">
+        <LabStage night={lab.id === "space"} camera={lab.id === "space" ? [0, 1.4, 6.8] : [4.6, 2.8, 5.4]}>
+          <TopicScene labId={lab.id} />
+        </LabStage>
+        {step === 0 && (
+          <div className="panel">
+            <div className="banner-soft">{t.guessHint}</div>
+            <p className="q">{lab.guess.q}</p>
+            <div className="choices">
+              {lab.guess.opts.map((label, index) => (
+                <button
+                  key={label}
+                  className={`choice ${guess === index ? "on" : ""} ${locked && index === lab.guess.correct ? "ok" : ""} ${locked && guess === index && index !== lab.guess.correct ? "bad" : ""}`}
+                  type="button"
+                  onClick={() => !locked && setGuess(index)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <button className="lock" type="button" disabled={guess === null || locked} onClick={() => { setLocked(true); setUnlocked((u) => Math.max(u, 1)); }}>{t.lock}</button>
+            {locked && <p className="tiny">{lab.guess.hint}</p>}
+            {locked && <button className="lock" type="button" onClick={() => go(1)}>{t.nextTry}</button>}
+          </div>
+        )}
+
+        {step === 1 && (
+          <>
+            <TryBoard spec={lab.try} />
+            <div className="panel">
+              <button className="lock" type="button" onClick={() => go(2)}>{t.nextWhy}</button>
+            </div>
+          </>
+        )}
+
+        {step === 2 && (
+          <div className="why">
+            <h2>Why</h2>
+            <ul>{lab.why.map((line) => <li key={line}>{line}</li>)}</ul>
+            <button className="lock" type="button" onClick={() => go(3)}>{t.nextQuiz}</button>
+          </div>
+        )}
+
+        {step === 3 && (
+          <div className="panel">
+            {!doneQuiz ? (
+              <>
+                <p className="tiny">Question {qIndex + 1} of {lab.quiz.length}</p>
+                <p className="q">{item.q}</p>
+                <div className="choices">
+                  {item.opts.map((opt, index) => (
+                    <button key={opt} className={`choice ${picked === index ? "on" : ""} ${picked !== null && index === item.a ? "ok" : ""} ${picked === index && index !== item.a ? "bad" : ""}`} type="button" onClick={() => answer(index)}>
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+                {picked !== null && <div className={`feedback ${picked === item.a ? "good" : "bad"}`} style={{ marginTop: 10 }}>{item.why}</div>}
+                <button className="lock" type="button" disabled={picked === null} onClick={nextQ}>
+                  {qIndex === lab.quiz.length - 1 ? t.finish : t.qNext}
+                </button>
+              </>
+            ) : (
+              <div className="badge">
+                <p className="score">{t.score(score, lab.quiz.length)}</p>
+                <h2>{lab.title}</h2>
+                <p>You finished this Class 5 EVS lab.</p>
+                <button className="ghost" type="button" onClick={() => { setQIndex(0); setScore(0); setPicked(null); setDoneQuiz(false); }}>{t.tryAgain}</button>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
