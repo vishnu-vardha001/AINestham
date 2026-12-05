@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Stepper from "./Stepper.jsx";
 import LabStage from "./stage/LabStage.jsx";
 import RoadScene from "./stage/RoadScene.jsx";

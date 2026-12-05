@@ -42,18 +42,24 @@ export default function App() {
   const lab = labId ? LABS[labId] : null;
   const sem = SEMESTERS.find((row) => row.id === semester);
 
+  const finished = Object.values(LABS).filter((lab) => done[lab.id]).length;
+  const totalLabs = Object.keys(LABS).length;
+
   return (
     <div className="app">
-      <header className="bar">
-        <button className="brand" type="button" onClick={() => { setLabId(null); setSemester(null); }}>
-          <span className="kicker">{t.brand}</span>
-          <strong>{t.classLabs}</strong>
+      <header className="topbar">
+        <button className="wordmark" type="button" onClick={() => { setLabId(null); setSemester(null); }}>
+          <span className="seal" aria-hidden="true">5</span>
+          <span>
+            <small>{t.brand}</small>
+            <strong>{t.classLabs}</strong>
+          </span>
         </button>
-        <div className="langs" role="group" aria-label="Language">
+        <div className="langbar" role="group" aria-label="Language">
           {[
-            ["en", "EN"],
-            ["te", "తె"],
-            ["hi", "हि"],
+            ["en", "English"],
+            ["te", "తెలుగు"],
+            ["hi", "हिन्दी"],
           ].map(([id, label]) => (
             <button key={id} className={lang === id ? "on" : ""} type="button" onClick={() => setLang(id)} aria-pressed={lang === id}>
               {label}
@@ -61,33 +67,45 @@ export default function App() {
           ))}
         </div>
       </header>
-      {!semester && <Home t={t} lang={lang} done={done} onOpen={setSemester} />}
+      {!semester && <Home t={t} lang={lang} done={done} finished={finished} totalLabs={totalLabs} onOpen={setSemester} />}
       {semester && !lab && <SemesterPage t={t} lang={lang} sem={sem} done={done} onOpen={setLabId} onBack={() => setSemester(null)} />}
       {lab && <LabPlayer lab={lab} chrome={chrome} />}
     </div>
   );
 }
 
-function Home({ t, lang, done, onOpen }) {
+function Home({ t, lang, done, finished, totalLabs, onOpen }) {
   return (
     <main className="wrap page">
-      <h1>{t.choose}</h1>
-      <p className="sub">{t.class5} · Environmental Studies · Our World</p>
-      <section className="banner">
-        <div className="tag">{t.class5}</div>
-        <h2>{t.introTitle}</h2>
-        <p>{t.introBody}</p>
+      <section className="hero">
+        <div>
+          <p className="eyebrow">Environmental Studies · Our World</p>
+          <h1>{t.choose}</h1>
+          <p className="lede">{t.introTitle}</p>
+          <ol className="path">
+            {t.steps.map((label, index) => (
+              <li key={label}><span>{index + 1}</span>{label}</li>
+            ))}
+          </ol>
+        </div>
+        <div className="hero-stat">
+          <strong>{finished}</strong>
+          <span>{t.done(finished, totalLabs)}</span>
+          <p>{t.introBody}</p>
+        </div>
       </section>
-      <div className="grid">
+      <div className="sem-grid">
         {SEMESTERS.map((sem) => {
           const total = sem.labs.length;
           const count = sem.labs.filter((id) => done[id]).length;
+          const pct = Math.round((count / total) * 100);
           return (
-            <button key={sem.id} className={`card ${sem.id === "sem2" ? "road" : ""}`} type="button" onClick={() => onOpen(sem.id)}>
-              <span className="mark">{sem.mark}</span>
+            <button key={sem.id} className={`sem-card ${sem.id}`} type="button" onClick={() => onOpen(sem.id)}>
+              <span className="sem-no">{sem.mark}</span>
               <span className="meta">{t.class5}</span>
               <h2>{sem.title[lang] || sem.title.en}</h2>
               <p>{sem.blurb[lang] || sem.blurb.en}</p>
+              <div className="meter" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
               <div className="foot">
                 <span>{t.done(count, total)}</span>
                 <span className="go">{t.start}</span>
@@ -104,24 +122,22 @@ function SemesterPage({ t, lang, sem, done, onOpen, onBack }) {
   return (
     <main className="wrap page">
       <button className="back" type="button" onClick={onBack}>{t.allSubjects || "Semesters"}</button>
-      <h1>{t.chooseLab || t.choose}</h1>
-      <p className="sub">{sem.title[lang] || sem.title.en} · {sem.labs.length} labs</p>
-      <section className="banner">
-        <div className="tag">{t.class5}</div>
-        <h2>{sem.blurb[lang] || sem.blurb.en}</h2>
-        <p>{t.introBody}</p>
-      </section>
-      <div className="lab-list">
+      <div className="page-head">
+        <div>
+          <h1>{t.chooseLab || t.choose}</h1>
+          <p className="sub">{sem.title[lang] || sem.title.en} · {sem.labs.length} labs</p>
+        </div>
+        <p className="page-note">{sem.blurb[lang] || sem.blurb.en}</p>
+      </div>
+      <div className="lab-grid">
         {sem.labs.map((id, index) => {
           const lab = LABS[id];
           return (
-            <button key={id} className={`lab-row ${done[id] ? "done" : ""}`} type="button" onClick={() => onOpen(id)}>
-              <span className="num">{index + 1}</span>
-              <div>
-                <span className="meta">{lab.topic}</span>
-                <h2>{lab.nick}</h2>
-                <p>{lab.blurb}</p>
-              </div>
+            <button key={id} className={`lab-tile ${done[id] ? "done" : ""}`} type="button" onClick={() => onOpen(id)}>
+              <span className="num">{String(index + 1).padStart(2, "0")}</span>
+              <span className="meta">{lab.topic}</span>
+              <h2>{lab.nick}</h2>
+              <p>{lab.blurb}</p>
               <span className="go">{done[id] ? "Done" : t.start}</span>
             </button>
           );
