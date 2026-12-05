@@ -1,7 +1,5 @@
 import { useState } from "react";
 import Stepper from "./Stepper.jsx";
-import LabStage from "./stage/LabStage.jsx";
-import RoadScene from "./stage/RoadScene.jsx";
 
 const SIGNS = [
   { id: "stop", name: "STOP", meaning: "Come to a complete stop. Look, and go only when the way is clear.", draw: <StopSign /> },
@@ -44,6 +42,7 @@ export default function RoadSafety({ chrome }) {
   const [tab, setTab] = useState("cross");
   const [vehicle, setVehicle] = useState("red");
   const [walker, setWalker] = useState("wait");
+  const [who, setWho] = useState("vehicles");
   const [choice, setChoice] = useState("");
   const [message, setMessage] = useState(t.roadHello);
   const [tone, setTone] = useState("");
@@ -55,9 +54,11 @@ export default function RoadSafety({ chrome }) {
   const [score, setScore] = useState(0);
   const [doneQuiz, setDoneQuiz] = useState(false);
 
-  const moving = vehicle === "green";
+  const shownVehicle = step === 0 ? "green" : vehicle;
+  const shownWalker = step === 0 ? "wait" : walker;
   const sign = SIGNS.find((item) => item.id === signId);
-  const crossing = choice === "cross" && walker === "walk" && vehicle === "red";
+  const safeCross = step !== 0 && choice === "cross" && walker === "walk" && vehicle === "red";
+  const accident = step !== 0 && (choice === "run" || (choice === "cross" && !safeCross));
   const item = QUIZ[qIndex];
 
   function go(next) {
@@ -68,8 +69,9 @@ export default function RoadSafety({ chrome }) {
   function act(next) {
     setChoice(next);
     if (next === "run") {
+      setWho("people");
       setTone("bad");
-      setMessage("Do not run across. Wait, use the zebra crossing, and cross with an adult.");
+      setMessage("Accident. Running into the road meets the vehicles. Wait for the walking symbol, and cross with an adult.");
       return;
     }
     if (next === "wait") {
@@ -84,11 +86,14 @@ export default function RoadSafety({ chrome }) {
         : "The pedestrian signal says wait. A green light for vehicles does not give you permission to cross.");
       return;
     }
+    setWho("people");
     const safe = walker === "walk" && vehicle === "red";
     setTone(safe ? "good" : "bad");
     setMessage(safe
-      ? "The walking symbol is showing and vehicles are stopped. Use the zebra crossing, keep looking, and walk across with an adult. Do not run."
-      : "Not yet. Wait for the pedestrian walking symbol, check that vehicles have stopped, and cross with an adult. A green vehicle light is for drivers.");
+      ? "The walking symbol is showing and the vehicles are stopped. The child walks on the zebra crossing with an adult."
+      : vehicle === "green" || vehicle === "amber"
+        ? "Accident. The vehicles are still moving. A green or amber light is for drivers. The child must wait."
+        : "Accident. The signal for people is red. The child stepped onto the road and met a vehicle. Wait on the sidewalk.");
   }
 
   function answer(index) {
@@ -110,7 +115,6 @@ export default function RoadSafety({ chrome }) {
 
   return (
     <main className="wrap">
-      <style>{`@keyframes cars-move { from { transform: translateX(0); } to { transform: translateX(-420px); } }`}</style>
       <div className="lab-top">
         <div>
           <button className="back" type="button" onClick={goHome}>{t.allLabs}</button>
@@ -121,9 +125,7 @@ export default function RoadSafety({ chrome }) {
       </div>
 
       <section className="canvas">
-        <LabStage>
-          <RoadScene vehicle={vehicle} walker={walker} crossing={crossing} moving={moving} />
-        </LabStage>
+        <RoadBoard vehicle={shownVehicle} walker={shownWalker} accident={accident} safeCross={safeCross} />
 
         {step === 0 && (
           <div className="panel">
@@ -158,10 +160,15 @@ export default function RoadSafety({ chrome }) {
                 <div className="controls">
                   <p className="q">{t.roadHello}</p>
                   <div className="row">
+                    <span className="label">Who crosses</span>
+                    <button className={`pill ${who === "vehicles" ? "on" : ""}`} type="button" onClick={() => { setWho("vehicles"); setChoice(""); setTone(vehicle === "green" ? "good" : ""); setMessage(vehicle === "green" ? "Vehicles are selected. The green light lets the cars move. The person stays on the sidewalk." : "Vehicles are selected. The cars stay still until the light is green."); }}>Vehicles</button>
+                    <button className={`pill ${who === "people" ? "on" : ""}`} type="button" onClick={() => { setWho("people"); setChoice(""); const safe = walker === "walk" && vehicle === "red"; setTone(safe ? "good" : "bad"); setMessage(safe ? "A person is selected. The walking symbol is on and the cars have stopped, so the person walks on the zebra crossing." : "A person is selected. The person stays on the sidewalk until the walking symbol is on and the vehicle light is red."); }}>A person</button>
+                  </div>
+                  <div className="row">
                     <span className="label">Vehicles</span>
                     {["red", "amber", "green"].map((color) => (
-                      <button key={color} className={`pill ${vehicle === color ? "on" : ""}`} type="button" onClick={() => { setVehicle(color); setChoice(""); setMessage(signalLesson(color)); setTone(color === "green" ? "" : "good"); }}>
-                        {color[0].toUpperCase() + color.slice(1)}
+                      <button key={color} className={`pill ${vehicle === color ? "on" : ""}`} type="button" onClick={() => { setVehicle(color); setChoice(""); setMessage(signalLesson(color)); setTone(color === "red" ? "good" : ""); }}>
+                        {color === "red" ? "Red · stop" : color === "amber" ? "Amber · slow" : "Green · go"}
                       </button>
                     ))}
                   </div>
@@ -172,10 +179,10 @@ export default function RoadSafety({ chrome }) {
                   </div>
                   <div className="row">
                     <span className="label">You</span>
-                    <button className="pill" type="button" onClick={() => act("wait")}>Wait</button>
-                    <button className="pill" type="button" onClick={() => act("check")}>Check the pedestrian signal</button>
-                    <button className="pill" type="button" onClick={() => act("cross")}>Cross with an adult</button>
-                    <button className="pill warn" type="button" onClick={() => act("run")}>Run across</button>
+                    <button className={`pill ${choice === "wait" ? "on" : ""}`} type="button" onClick={() => act("wait")}>Wait</button>
+                    <button className={`pill ${choice === "check" ? "on" : ""}`} type="button" onClick={() => act("check")}>Check the pedestrian signal</button>
+                    <button className={`pill ${choice === "cross" ? "on" : ""}`} type="button" onClick={() => act("cross")}>Cross with an adult</button>
+                    <button className={`pill warn ${choice === "run" ? "on" : ""}`} type="button" onClick={() => act("run")}>Run across</button>
                   </div>
                   <div className={`feedback ${tone}`}>{message}</div>
                   <button className="lock" type="button" onClick={() => go(2)}>{t.nextWhy}</button>
@@ -280,9 +287,69 @@ export default function RoadSafety({ chrome }) {
 }
 
 function signalLesson(color) {
-  if (color === "red") return "Red means STOP. Vehicles must stop.";
-  if (color === "amber") return "Amber means CAUTION. Be ready to stop. Do not rush.";
-  return "Green means vehicles may GO when the way is clear. It does not mean a person on foot may cross. Look at the pedestrian signal.";
+  if (color === "red") return "Red: the vehicles stop. A child still waits for the walking symbol.";
+  if (color === "amber") return "Amber: the vehicles slow down and get ready to stop.";
+  return "Green: the vehicles move faster. This light is for drivers, not for a child to cross.";
+}
+
+function RoadBoard({ vehicle, walker, accident, safeCross }) {
+  const speed = vehicle === "green" ? "fast" : vehicle === "amber" ? "slow" : "stop";
+  return (
+    <div className={`road-board ${speed}`}>
+      <svg viewBox="0 0 760 390" role="img" aria-label="A simple crossing with children and vehicles">
+        <rect width="760" height="390" fill="#d7eef8" />
+        <rect y="250" width="760" height="140" fill="#e7d7c3" />
+        <rect y="132" width="760" height="150" fill="#5c6570" />
+        {[0, 1, 2, 3, 4, 5].map((stripe) => (
+          <rect key={stripe} x={300 + stripe * 28} y="148" width="16" height="118" fill="#f7f7f7" />
+        ))}
+        <g className="movers">
+          {!accident && <Car x={36} y={158} color="#7eb6e0" />}
+          {!accident && <Car x={210} y={158} color="#f2c14e" />}
+          {!accident && <Car x={90} y={214} color="#ef8b6a" />}
+        </g>
+        {accident && <Car x={286} y={168} color="#d4534a" />}
+        <Signal x={28} y={28} vehicle={vehicle} />
+        <WalkerSignal x={668} y={36} walker={walker} />
+        {safeCross && (
+          <g>
+            <StickPerson x={348} y={168} small />
+            <StickPerson x={392} y={160} />
+          </g>
+        )}
+        {accident && <StickPerson x={430} y={210} fallen />}
+        {!safeCross && !accident && (
+          <g>
+            <StickPerson x={78} y={292} small />
+            <StickPerson x={124} y={300} small />
+            <StickPerson x={168} y={286} />
+          </g>
+        )}
+        {accident && (
+          <g>
+            <circle cx={360} cy={118} r="22" fill="#fff" stroke="#b42318" strokeWidth="4" />
+            <text x={360} y={124} textAnchor="middle" fill="#b42318" fontSize="16" fontWeight="800">!</text>
+          </g>
+        )}
+      </svg>
+      {accident && <div className="street-banner bad">Accident. The signal said stop. The child is hurt because they stepped into the road.</div>}
+      {safeCross && <div className="street-banner good">The cars are stopped. The child crosses with an adult on the zebra crossing.</div>}
+    </div>
+  );
+}
+
+function StickPerson({ x, y, small = false, fallen = false }) {
+  const scale = small ? 0.72 : 1;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${fallen ? -72 : 0}) scale(${scale})`} fill="#1b3a5c">
+      <circle cx="0" cy="0" r="9" />
+      <rect x="-8" y="10" width="16" height="22" rx="4" />
+      <rect x="-16" y="12" width="7" height="16" rx="3" />
+      <rect x="9" y="12" width="7" height="16" rx="3" />
+      <rect x="-7" y="32" width="6" height="16" rx="3" />
+      <rect x="1" y="32" width="6" height="16" rx="3" />
+    </g>
+  );
 }
 
 function Car({ x, y, color = "#7eb6e0" }) {

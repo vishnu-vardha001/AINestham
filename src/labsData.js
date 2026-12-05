@@ -8,7 +8,7 @@ export const SEMESTERS = [
       te: "కుటుంబం, వాతావరణం, బట్టలు, శరీరం, వ్యవసాయం, నీరు.",
       hi: "परिवार, जलवायु, कपड़े, शरीर, खेती और पानी।",
     },
-    labs: ["migration", "climate", "clothes", "organs", "agriculture", "water"],
+    labs: ["agriculture", "migration", "climate", "clothes", "organs", "water"],
   },
   {
     id: "sem2",
@@ -19,7 +19,7 @@ export const SEMESTERS = [
       te: "సేవలు, వాణిజ్యం, భద్రత, స్వాతంత్ర్యం, భూమి నుండి అంతరిక్షం.",
       hi: "सेवाएँ, व्यापार, सुरक्षा, स्वतंत्रता, और अंतरिक्ष।",
     },
-    labs: ["helpers", "world", "safety", "freedom", "space"],
+    labs: ["safety", "helpers", "world", "freedom", "space"],
   },
 ];
 
@@ -29,7 +29,7 @@ export const LABS = {
     special: null,
     title: "Migration of People",
     nick: "Why families move",
-    topic: "Lesson 1 · Semester 1",
+    topic: "Lesson 2 · Semester 1",
     blurb: "Sort natural and economic reasons why people leave one place for another.",
     guess: {
       q: "A family leaves their village after a cyclone destroys the crop. What kind of reason is this?",
@@ -70,7 +70,7 @@ export const LABS = {
     id: "climate",
     title: "Climate Change",
     nick: "Waste and the Earth",
-    topic: "Lesson 2 · Semester 1",
+    topic: "Lesson 3 · Semester 1",
     blurb: "Sort household waste and see what plastic cover does to soil.",
     guess: {
       q: "If kitchen waste is thrown into a drain, what is likely to happen?",
@@ -112,7 +112,7 @@ export const LABS = {
     id: "clothes",
     title: "Clothes We Wear",
     nick: "Natural or artificial?",
-    topic: "Lesson 3 · Semester 1",
+    topic: "Lesson 4 · Semester 1",
     blurb: "Classify cloth pieces into natural and artificial fabrics.",
     guess: {
       q: "Cotton cloth comes from which kind of source?",
@@ -153,7 +153,7 @@ export const LABS = {
     id: "organs",
     title: "Know Our Organ Systems",
     nick: "Journey of food",
-    topic: "Lesson 4 · Semester 1",
+    topic: "Lesson 5 · Semester 1",
     blurb: "Put the path of food in the correct order.",
     guess: {
       q: "After you swallow food, which part does it enter next?",
@@ -190,8 +190,8 @@ export const LABS = {
     special: "plant",
     title: "Agriculture",
     nick: "A seed in a pot",
-    topic: "Lesson 5 · Semester 1",
-    blurb: "Sow coriander, water it, and record growth for 14 days.",
+    topic: "Lesson 1 · Semester 1",
+    blurb: "Sow a neem seed, water it, and record growth for 14 days.",
   },
   water: {
     id: "water",
@@ -227,7 +227,7 @@ export const LABS = {
     id: "helpers",
     title: "Who Serves Us?",
     nick: "Build a village map",
-    topic: "Lesson 7 · Semester 2",
+    topic: "Lesson 8 · Semester 2",
     blurb: "Place the school, hospital, bank and post office on the map.",
     guess: {
       q: "If someone is badly hurt, which place should we look for first?",
@@ -263,7 +263,7 @@ export const LABS = {
     id: "world",
     title: "Let Us See an Amazing World",
     nick: "Goods on the move",
-    topic: "Lesson 8 · Semester 2",
+    topic: "Lesson 9 · Semester 2",
     blurb: "Match goods to the transport that can carry them.",
     guess: {
       q: "Heavy goods going from a port to another country usually travel by",
@@ -307,7 +307,7 @@ export const LABS = {
     special: "road",
     title: "Alert Today, Alive Tomorrow",
     nick: "Cross the road",
-    topic: "Lesson 9 · Semester 2",
+    topic: "Lesson 7 · Semester 2",
     blurb: "Learn signals, signs and a safe way to cross.",
   },
   freedom: {
