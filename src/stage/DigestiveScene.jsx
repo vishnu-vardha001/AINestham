@@ -11,35 +11,46 @@ const STOPS = [
   { id: "large", pos: [0, 0.48, 0.2], label: "Large intestine" },
 ];
 
+function along(foodStep) {
+  if (foodStep < 0) return STOPS[0].pos;
+  if (foodStep >= STOPS.length - 1) return STOPS[STOPS.length - 1].pos;
+  const i = Math.floor(foodStep);
+  const f = foodStep - i;
+  const a = STOPS[i].pos;
+  const b = STOPS[i + 1].pos;
+  return [
+    a[0] + (b[0] - a[0]) * f,
+    a[1] + (b[1] - a[1]) * f,
+    a[2] + (b[2] - a[2]) * f,
+  ];
+}
+
 export default function DigestiveScene({ foodStep = -1, onOrgan }) {
   const bite = useRef();
-  const supply = useRef();
-  const active = foodStep >= 0 ? STOPS[Math.min(foodStep, STOPS.length - 1)] : null;
+  const apple = useRef();
+  const index = foodStep < 0 ? -1 : Math.min(4, Math.round(foodStep));
   const feeding = foodStep >= 3;
+  const flowing = foodStep >= 0;
 
   useFrame((_, dt) => {
+    const t = Math.min(1, dt * 8);
     if (bite.current) {
-      if (!active) {
-        bite.current.position.set(0, 2.12, 0.42);
-      } else {
-        const [x, y, z] = active.pos;
-        const t = Math.min(1, dt * 3.4);
-        bite.current.position.x += (x - bite.current.position.x) * t;
-        bite.current.position.y += (y - bite.current.position.y) * t;
-        bite.current.position.z += (z + 0.1 - bite.current.position.z) * t;
-      }
+      const [x, y, z] = along(foodStep);
+      bite.current.position.x += (x - bite.current.position.x) * t;
+      bite.current.position.y += (y - bite.current.position.y) * t;
+      bite.current.position.z += (z + 0.08 - bite.current.position.z) * t;
     }
-    if (supply.current) {
-      supply.current.rotation.y += dt * (feeding ? 0.9 : 0.15);
+    if (apple.current) {
+      const target = flowing ? [0.05, 2.14, 0.42] : [0.42, 1.55, 0.35];
+      apple.current.position.x += (target[0] - apple.current.position.x) * t;
+      apple.current.position.y += (target[1] - apple.current.position.y) * t;
+      apple.current.position.z += (target[2] - apple.current.position.z) * t;
+      apple.current.visible = foodStep < 0.25;
     }
   });
 
-  const nutrients = useMemo(
-    () => Array.from({ length: 10 }, (_, i) => ({
-      a: (i / 10) * Math.PI * 2,
-      y: 0.7 + (i % 4) * 0.22,
-      r: 0.38 + (i % 3) * 0.08,
-    })),
+  const trail = useMemo(
+    () => Array.from({ length: 18 }, (_, i) => i / 17 * 4),
     [],
   );
 
@@ -80,7 +91,6 @@ export default function DigestiveScene({ foodStep = -1, onOrgan }) {
         <sphereGeometry args={[0.035, 10, 10]} />
         <meshStandardMaterial color="#2a241c" />
       </mesh>
-
       <mesh position={[0, 1.88, 0]} castShadow>
         <cylinderGeometry args={[0.11, 0.14, 0.18, 16]} />
         <meshStandardMaterial color="#f0c7a0" />
@@ -99,55 +109,65 @@ export default function DigestiveScene({ foodStep = -1, onOrgan }) {
         <meshStandardMaterial color="#f0c7a0" />
       </mesh>
 
-      <mesh position={[-0.18, 1.42, 0.12]}>
-        <sphereGeometry args={[0.17, 16, 16]} />
-        <meshStandardMaterial color="#9eb6d4" transparent opacity={0.38} />
-      </mesh>
-      <mesh position={[0.18, 1.42, 0.12]}>
-        <sphereGeometry args={[0.17, 16, 16]} />
-        <meshStandardMaterial color="#9eb6d4" transparent opacity={0.38} />
-      </mesh>
-      <Html position={[-0.72, 1.46, 0]} center>
-        <div className="org-tag dim">Lungs · air</div>
-      </Html>
-      <mesh position={[0, 1.3, 0.16]}>
-        <sphereGeometry args={[0.08, 12, 12]} />
-        <meshStandardMaterial color="#d4534a" transparent opacity={0.45} />
-      </mesh>
-      <Html position={[-0.72, 1.22, 0]} center>
-        <div className="org-tag dim">Heart · blood</div>
-      </Html>
+      {STOPS.slice(0, -1).map((stop, i) => {
+        const a = stop.pos;
+        const b = STOPS[i + 1].pos;
+        const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+        const dy = b[1] - a[1];
+        const dx = b[0] - a[0];
+        const len = Math.hypot(dx, dy, b[2] - a[2]);
+        const rotZ = Math.atan2(dx, dy);
+        return (
+          <mesh key={stop.id} position={mid} rotation={[0, 0, -rotZ]}>
+            <cylinderGeometry args={[0.045, 0.045, len, 10]} />
+            <meshStandardMaterial color={foodStep >= i ? "#e07a45" : "#f4c4b0"} />
+          </mesh>
+        );
+      })}
 
-      <Organ id="mouth" position={[0, 2.02, 0.26]} color="#c45c6a" radius={0.09} active={foodStep === 0} done={foodStep > 0} onOrgan={onOrgan} />
-      <Organ id="pipe" position={[0, 1.58, 0.14]} color="#e8a0a8" args={[0.055, 0.48]} cylinder active={foodStep === 1} done={foodStep > 1} onOrgan={onOrgan} />
-      <Organ id="stomach" position={[0.18, 1.14, 0.2]} color="#e07a45" radius={0.17} scale={[1.15, 0.85, 1]} active={foodStep === 2} done={foodStep > 2} onOrgan={onOrgan} />
-      <Organ id="small" position={[0.02, 0.78, 0.18]} color="#f0b429" torus radius={0.19} active={foodStep === 3} done={foodStep > 3} onOrgan={onOrgan} />
-      <Organ id="large" position={[0, 0.48, 0.16]} color="#c46232" torus radius={0.23} active={foodStep === 4} done={foodStep > 4} onOrgan={onOrgan} />
+      <Organ id="mouth" position={[0, 2.02, 0.26]} color="#c45c6a" radius={0.09} active={index === 0} done={index > 0} onOrgan={onOrgan} />
+      <Organ id="pipe" position={[0, 1.58, 0.14]} color="#e8a0a8" args={[0.055, 0.48]} cylinder active={index === 1} done={index > 1} onOrgan={onOrgan} />
+      <Organ id="stomach" position={[0.18, 1.14, 0.2]} color="#e07a45" radius={0.17} scale={[1.15, 0.85, 1]} active={index === 2} done={index > 2} onOrgan={onOrgan} />
+      <Organ id="small" position={[0.02, 0.78, 0.18]} color="#f0b429" torus radius={0.19} active={index === 3} done={index > 3} onOrgan={onOrgan} />
+      <Organ id="large" position={[0, 0.48, 0.16]} color="#c46232" torus radius={0.23} active={index === 4} done={index > 4} onOrgan={onOrgan} />
 
       {STOPS.map((stop, i) => (
         <Html key={stop.id} position={[0.78, stop.pos[1], 0]} center>
-          <div className={`org-tag ${foodStep === i ? "on" : foodStep > i ? "done" : ""}`}>{stop.label}</div>
+          <div className={`org-tag ${index === i ? "on" : index > i ? "done" : ""}`}>{stop.label}</div>
         </Html>
       ))}
 
-      <group ref={supply} visible={feeding}>
-        {nutrients.map((n, i) => (
-          <mesh key={i} position={[Math.cos(n.a) * n.r, n.y, Math.sin(n.a) * n.r + 0.05]}>
-            <sphereGeometry args={[0.035, 8, 8]} />
-            <meshStandardMaterial color="#7adf9a" emissive="#3cb464" emissiveIntensity={0.7} />
+      {flowing && trail.filter((p) => p <= foodStep).map((p) => {
+        const [x, y, z] = along(p);
+        return (
+          <mesh key={p} position={[x, y, z + 0.05]}>
+            <sphereGeometry args={[0.03, 8, 8]} />
+            <meshStandardMaterial color="#d8b15a" transparent opacity={0.35} />
           </mesh>
-        ))}
+        );
+      })}
+
+      <group ref={apple}>
+        <mesh castShadow>
+          <sphereGeometry args={[0.07, 12, 12]} />
+          <meshStandardMaterial color="#d4534a" />
+        </mesh>
+        <mesh position={[0.02, 0.07, 0]}>
+          <sphereGeometry args={[0.02, 8, 8]} />
+          <meshStandardMaterial color="#3cba6a" />
+        </mesh>
       </group>
+
+      <mesh ref={bite} position={[0, 2.12, 0.42]} visible={flowing} castShadow>
+        <sphereGeometry args={[0.075, 12, 12]} />
+        <meshStandardMaterial color="#d8b15a" emissive="#c9a227" emissiveIntensity={0.7} />
+      </mesh>
+
       {feeding && (
         <Html position={[0.9, 0.9, 0]} center>
           <div className="org-tag on">Food supplying the body</div>
         </Html>
       )}
-
-      <mesh ref={bite} position={[0, 2.12, 0.42]} visible={foodStep >= 0} castShadow>
-        <sphereGeometry args={[0.075, 12, 12]} />
-        <meshStandardMaterial color="#d8b15a" emissive="#c9a227" emissiveIntensity={0.55} />
-      </mesh>
     </group>
   );
 }
@@ -173,15 +193,6 @@ function Organ({ id, position, radius = 0.12, args, color, active, done, onOrgan
           opacity={done || active ? 1 : 0.9}
           transparent
         />
-      </mesh>
-      <mesh
-        onClick={(e) => {
-          e.stopPropagation();
-          onOrgan?.(id);
-        }}
-      >
-        <sphereGeometry args={[Math.max(radius || 0.12, args?.[1] ? 0.18 : 0.16) + 0.08, 8, 8]} />
-        <meshBasicMaterial transparent opacity={0} />
       </mesh>
     </group>
   );

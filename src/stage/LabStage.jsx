@@ -27,7 +27,7 @@ export default function LabStage({ children, camera = [4.6, 2.8, 5.4], night = f
           target={lookAt}
         />
       </Canvas>
-      <p className="look">Drag the picture to look around.</p>
+      <p className="look">Drag to look around. Tap objects in the picture to try it.</p>
     </div>
   );
 }

@@ -230,6 +230,85 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 .lab-row.done .num { background: var(--teal); color: #fff; }
 .lab-row h2 { font-size: 20px; }
 .lab-row p { color: var(--muted); font-size: 14px; }
+.waste-hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px;
+  background: #eef6f0;
+}
+.waste-hero figure { margin: 0; text-align: center; }
+.waste-hero img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 18px;
+}
+.waste-hero figcaption { margin-top: 6px; font-weight: 800; font-size: 13px; }
+.tap-hero { grid-template-columns: repeat(2, 1fr); }
+.planet-hero {
+  grid-template-columns: repeat(5, 1fr);
+  background: #101b38;
+}
+.planet-hero figcaption { color: #f4f7ff; }
+.planet-hero img { background: transparent; height: 110px; }
+.waste-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+.vehicle-board, .vehicle-hero {
+  grid-template-columns: repeat(5, 1fr);
+}
+.two-bins { grid-template-columns: 1fr 1fr; }
+.vehicle-board .waste-bin img, .vehicle-hero img {
+  height: 96px;
+}
+.waste-bin {
+  border: 3px solid transparent;
+  background: #fff;
+  border-radius: 20px;
+  padding: 10px;
+  text-align: center;
+}
+.waste-bin.ready { border-color: #c9a227; }
+.waste-bin img { width: 100%; height: 140px; object-fit: contain; display: block; }
+.waste-bin strong { display: block; margin: 6px 0 8px; }
+.in-bin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  min-height: 56px;
+}
+.in-bin img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  background: #f6f1e8;
+  border-radius: 10px;
+  border: 2px solid #1f7a4d;
+}
+.in-bin img.bad { border-color: #b42318; }
+.picture-pool { gap: 10px; }
+.pic-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 110px;
+  border-radius: 16px;
+  padding: 8px;
+  font-size: 12px;
+}
+.pic-chip img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+.pic-chip.on { background: #fff4c8; color: var(--ink); border-color: #c9a227; box-shadow: 0 0 0 4px rgba(196, 162, 39, 0.25); }
 .pool, .taps { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .chip {
   border: 1px solid var(--line);
@@ -254,6 +333,70 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 .plot { display: flex; flex-direction: column; gap: 6px; }
 .plot span { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .village { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.village-land {
+  position: relative;
+  height: 420px;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.village-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.land-plot {
+  position: absolute;
+  width: 14%;
+  height: 26%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  z-index: 2;
+}
+.land-plot.empty {
+  width: 11%;
+  height: 16%;
+  border: 2px dashed #e8f6d4;
+  border-radius: 50%;
+  background: rgba(90, 130, 50, 0.18);
+  color: #163628;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.land-plot.ready { box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.75); border-radius: 50%; }
+.land-plot.built {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.land-plot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+.village-deco {
+  position: absolute;
+  pointer-events: none;
+  object-fit: contain;
+  background: transparent;
+  z-index: 1;
+}
+.village-deco.house-a { left: 28%; top: 2%; width: 12%; }
+.village-deco.house-b { left: 58%; top: 3%; width: 11%; }
+.village-deco.people { left: 18%; top: 38%; width: 9%; z-index: 3; }
+.village-deco.kids { left: 48%; top: 54%; width: 9%; z-index: 3; }
+.village-deco.cart { left: 26%; top: 50%; width: 16%; z-index: 3; }
+.village-deco.animals { left: 84%; top: 76%; width: 11%; }
+.village-deco.cows { left: 36%; top: 74%; width: 16%; }
+.village-deco.hens { left: 40%; top: 16%; width: 9%; }
+.village-deco.pets { left: 62%; top: 18%; width: 8%; }
 .done-list { margin: 0 0 10px; padding-left: 20px; font-weight: 700; }
 .tap {
   width: 110px;
@@ -268,6 +411,151 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 }
 .tap.drip { background: #e7f4ff; }
 .tap.shut { background: #e8faf3; color: var(--teal-dark); }
+.picture-taps { gap: 12px; }
+.pic-tap {
+  width: 150px;
+  height: auto;
+  padding: 10px 8px 12px;
+}
+.pic-tap img {
+  width: 100%;
+  height: 92px;
+  object-fit: contain;
+}
+.save-tank {
+  position: relative;
+  height: 120px;
+  width: 90px;
+  margin: 8px 0 12px;
+  border: 4px solid #7a93a8;
+  border-radius: 12px 12px 8px 8px;
+  overflow: hidden;
+  background: #eef6fb;
+}
+.save-water {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  background: linear-gradient(#7ecce6, #3d8eb0);
+  transition: height 0.4s ease;
+}
+.save-tank span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 12px;
+  z-index: 1;
+}
+.solar-sky {
+  position: relative;
+  height: min(72vh, 640px);
+  margin: 10px 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 50%, #24366a 0%, #101b38 42%, #070b1c 100%);
+}
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.7;
+}
+.star.s1 { left: 12%; top: 18%; }
+.star.s2 { left: 82%; top: 14%; width: 2px; height: 2px; }
+.star.s3 { left: 18%; top: 78%; }
+.star.s4 { left: 90%; top: 70%; width: 2px; height: 2px; }
+.star.s5 { left: 70%; top: 22%; }
+.sun-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 9;
+  width: 140px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #ffe9a8;
+  font-size: 14px;
+  font-weight: 800;
+}
+.sun-core img {
+  width: 128px;
+  height: 128px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(255, 200, 70, 0.75));
+}
+.orbit-ring,
+.orbit-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orbit-ring {
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  transform: translate(-50%, -50%);
+}
+.orbit-spin {
+  animation: orbit-spin linear infinite;
+}
+.planet-wrap {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #f4f7ff;
+  font-size: 12px;
+  font-weight: 800;
+  text-shadow: 0 1px 4px #070b1c;
+  animation: planet-hold linear infinite;
+}
+.planet-wrap img {
+  object-fit: contain;
+  display: block;
+}
+.planet-wrap.sat img {
+  width: 108px !important;
+  height: 72px !important;
+}
+.planet-wrap em {
+  font-style: normal;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.moon-path {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 64px;
+  height: 40px;
+  animation: moon-spin 3.6s linear infinite;
+}
+.moon-path img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 22px !important;
+  height: 22px !important;
+  transform: translate(-50%, -50%);
+}
+@keyframes orbit-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes planet-hold {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+@keyframes moon-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
 .card {
   position: relative;
   text-align: left;
@@ -379,10 +667,67 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 }
 .stage3d canvas { display: block; width: 100%; height: 100%; }
 .body-board { display: flex; justify-content: center; margin: 8px 0 12px; }
-.body-svg { width: min(100%, 280px); height: auto; }
-.body-svg .org-hot { stroke: #0e8f78; stroke-width: 3; cursor: pointer; }
-.body-svg .org-done { opacity: 0.95; cursor: pointer; }
-.body-svg .org-wait { cursor: pointer; }
+.body-svg { width: min(100%, 360px); height: auto; }
+.body-svg .org-hot { stroke: #0e8f78; stroke-width: 3; }
+.body-svg .org-done { opacity: 0.95; }
+.digest-hero {
+  background: #f4f7fb;
+  padding: 8px 12px 16px;
+}
+.digest-flow {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.digest-stage {
+  position: relative;
+  width: min(100%, 440px);
+  margin: 0 auto;
+  background: #f4f7fb;
+}
+.digest-body {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.food-waiting {
+  position: absolute;
+  left: 10%;
+  top: 18%;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(16, 36, 58, 0.18));
+}
+.food-travelling {
+  position: absolute;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 5px rgba(16, 36, 58, 0.28));
+  z-index: 2;
+}
+.food-travelling.chewed {
+  filter: blur(0.4px) saturate(0.85) drop-shadow(0 2px 5px rgba(16, 36, 58, 0.28));
+}
+.sent-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #0e8f78;
+  box-shadow: 0 0 0 4px rgba(14, 143, 120, 0.22);
+  vertical-align: middle;
+}
+.digest-legend { margin: 0; padding-left: 18px; }
+.digest-legend li { margin: 8px 0; color: var(--muted); }
+.digest-legend li.on { color: #0e8f78; font-weight: 800; }
+.digest-legend li.done { color: #1f7a4d; }
+.path-line { margin: 8px 0 10px; font-weight: 800; font-size: 14px; line-height: 1.6; }
+.path-line .on { color: #0e8f78; }
+.path-line .done { color: #1f7a4d; }
 .org-tag {
   background: #fff;
   border: 1px solid #cfe8df;
@@ -395,6 +740,18 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 .org-tag.on { background: #0e8f78; color: #fff; }
 .org-tag.done { background: #e8faf3; }
 .org-tag.dim { opacity: 0.7; font-weight: 700; }
+.org-tag { cursor: pointer; pointer-events: auto; }
+.notebook {
+  background: #fffdf4;
+  border: 1px dashed #e2d4a8;
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin: 10px 0 12px;
+}
+.notebook li {
+  font-size: 14px;
+  margin: 4px 0;
+}
 .look {
   position: absolute;
   left: 16px;
@@ -433,8 +790,133 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
   display: block;
 }
 .pot-pair figcaption { margin-top: 6px; font-size: 13px; font-weight: 800; }
+.story-hero, .digest-photo { margin: 0; padding: 10px; background: #e7eef2; }
+.story-hero img, .digest-photo img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+  background: #f6f1e8;
+}
+.story-hero figcaption, .digest-photo figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.story-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.story-pair figure { margin: 0; }
+.story-pair img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+.story-pair figcaption, .photo-pick span { display: block; margin-top: 6px; font-size: 13px; font-weight: 800; }
+.photo-pick {
+  border: 2px solid transparent;
+  background: #fff;
+  border-radius: 16px;
+  padding: 8px;
+  text-align: left;
+}
+.photo-pick.on { border-color: var(--indigo); box-shadow: 0 0 0 4px rgba(36, 54, 86, 0.18); }
+.photo-pick img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+.sit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.sit-card {
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+.sit-card button {
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.sit-card img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.sit-card span { display: block; padding: 8px 10px; font-size: 13px; font-weight: 700; }
+.sit-card.on { border-color: var(--indigo); }
+.sit-card.ok { border-color: #1f7a4d; }
+.sit-card.bad { border-color: #b42318; }
+.pack-list { display: grid; gap: 8px; margin-top: 10px; }
+.pack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+.pack-row span { flex: 1; font-weight: 700; min-width: 140px; }
+.pack-ok { color: #1f7a4d; font-size: 13px; }
+.pack-bad { color: #b42318; font-size: 13px; }
 .road-board { position: relative; background: #d7eef8; overflow: hidden; }
 .road-board svg { width: 100%; height: 390px; display: block; }
+.road-traffic {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  height: 148px;
+  width: auto;
+  z-index: 3;
+  pointer-events: none;
+}
+.road-traffic.red { filter: drop-shadow(0 0 10px #e24b4b); }
+.road-traffic.amber { filter: drop-shadow(0 0 10px #f0b429); }
+.road-traffic.green { filter: drop-shadow(0 0 10px #3cba6a); }
+.road-light-tag {
+  position: absolute;
+  left: 8px;
+  top: 154px;
+  z-index: 3;
+  background: #1b2430;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+.road-light-tag.red { background: #e24b4b; }
+.road-light-tag.amber { background: #c98a12; }
+.road-light-tag.green { background: #1f7a4d; }
+.road-ped {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 92px;
+  height: 118px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+.road-ped img {
+  height: 118px;
+  width: auto;
+  max-width: none;
+  display: block;
+}
+.road-ped.wait img { transform: translateX(0); }
+.road-ped.walk img { transform: translateX(-92px); }
 .road-board.fast .movers { animation: road-drive 2.6s linear infinite; }
 .road-board.slow .movers { animation: road-drive 7.5s linear infinite; }
 @keyframes road-drive {
@@ -641,8 +1123,11 @@ textarea { min-height: 48px; resize: vertical; }
 .score { font-size: 30px; font-weight: 800; }
 
 @media (max-width: 860px) {
+  .solar-sky { height: min(70vh, 480px); }
+  .sun-core { width: 110px; }
+  .sun-core img { width: 96px; height: 96px; }
   .app { padding: 12px; }
-  .hero, .sem-grid, .lab-grid, .choices, .signs, .page-head, .pot-pair { grid-template-columns: 1fr; display: grid; }
+  .hero, .sem-grid, .lab-grid, .choices, .signs, .page-head, .pot-pair, .story-pair, .sit-grid, .waste-board, .waste-hero, .digest-flow, .vehicle-board, .vehicle-hero, .village-map { grid-template-columns: 1fr; display: grid; }
   .page-head { display: grid; }
   .page h1, .lab-top h1 { font-size: 34px; }
   .hero-stat strong { font-size: 56px; }

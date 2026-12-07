@@ -174,8 +174,8 @@ export default function RoadSafety({ chrome }) {
                   </div>
                   <div className="row">
                     <span className="label">People</span>
-                    <button className={`pill ${walker === "wait" ? "on" : ""}`} type="button" onClick={() => { setWalker("wait"); setChoice(""); setMessage("The standing person means wait. Do not start crossing."); setTone("good"); }}>Wait symbol</button>
-                    <button className={`pill ${walker === "walk" ? "on" : ""}`} type="button" onClick={() => { setWalker("walk"); setChoice(""); setMessage("The walking person means you may start to cross if vehicles have stopped. Still look both ways and walk with an adult."); setTone("good"); }}>Walk symbol</button>
+                    <button className={`pill ${walker === "wait" ? "on" : ""}`} type="button" onClick={() => { setWalker("wait"); setChoice(""); setMessage("The standing person means wait. Do not start crossing."); setTone("good"); }}>Wait · standing person</button>
+                    <button className={`pill ${walker === "walk" ? "on" : ""}`} type="button" onClick={() => { setWalker("walk"); setChoice(""); setMessage("The walking person means you may start to cross if vehicles have stopped. Still look both ways and walk with an adult."); setTone("good"); }}>Walk · walking person</button>
                   </div>
                   <div className="row">
                     <span className="label">You</span>
@@ -185,6 +185,7 @@ export default function RoadSafety({ chrome }) {
                     <button className={`pill warn ${choice === "run" ? "on" : ""}`} type="button" onClick={() => act("run")}>Run across</button>
                   </div>
                   <div className={`feedback ${tone}`}>{message}</div>
+                  <p className="tiny">Change the lights, then Wait, Check, Cross or Run. The street picture must change before you go to Why.</p>
                   <button className="lock" type="button" onClick={() => go(2)}>{t.nextWhy}</button>
                 </div>
               </div>
@@ -309,8 +310,6 @@ function RoadBoard({ vehicle, walker, accident, safeCross }) {
           {!accident && <Car x={90} y={214} color="#ef8b6a" />}
         </g>
         {accident && <Car x={286} y={168} color="#d4534a" />}
-        <Signal x={28} y={28} vehicle={vehicle} />
-        <WalkerSignal x={668} y={36} walker={walker} />
         {safeCross && (
           <g>
             <StickPerson x={348} y={168} small />
@@ -332,6 +331,11 @@ function RoadBoard({ vehicle, walker, accident, safeCross }) {
           </g>
         )}
       </svg>
+      <img className={`road-traffic ${vehicle}`} src="/labs/signal-vehicle.png" alt={vehicle === "red" ? "Vehicle light red" : vehicle === "amber" ? "Vehicle light amber" : "Vehicle light green"} />
+      <div className={`road-ped ${walker}`}>
+        <img src="/labs/signal-pedestrian.png" alt={walker === "wait" ? "Wait. Standing person." : "Walk. Walking person."} />
+      </div>
+      <span className={`road-light-tag ${vehicle}`}>{vehicle === "red" ? "Red · stop" : vehicle === "amber" ? "Amber · wait" : "Green · go"}</span>
       {accident && <div className="street-banner bad">Accident. The signal said stop. The child is hurt because they stepped into the road.</div>}
       {safeCross && <div className="street-banner good">The cars are stopped. The child crosses with an adult on the zebra crossing.</div>}
     </div>
@@ -358,28 +362,6 @@ function Car({ x, y, color = "#7eb6e0" }) {
       <rect width="86" height="32" rx="8" fill={color} />
       <circle cx="18" cy="32" r="7" fill="#10243a" />
       <circle cx="66" cy="32" r="7" fill="#10243a" />
-    </g>
-  );
-}
-
-function Signal({ x, y, vehicle }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect x="18" y="0" width="8" height="92" fill="#10243a" />
-      <rect width="44" height="92" rx="8" fill="#1b2430" />
-      <circle cx="22" cy="20" r="10" fill={vehicle === "red" ? "#e24b4b" : "#5a3030"} />
-      <circle cx="22" cy="46" r="10" fill={vehicle === "amber" ? "#f0b429" : "#5a4a28"} />
-      <circle cx="22" cy="72" r="10" fill={vehicle === "green" ? "#3cba6a" : "#234232"} />
-    </g>
-  );
-}
-
-function WalkerSignal({ x, y, walker }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect width="54" height="70" rx="8" fill="#1b2430" />
-      <text x="27" y="28" textAnchor="middle" fontSize="18" fill={walker === "wait" ? "#e24b4b" : "#5a3030"}>✋</text>
-      <text x="27" y="54" textAnchor="middle" fontSize="18" fill={walker === "walk" ? "#3cba6a" : "#234232"}>🚶</text>
     </g>
   );
 }

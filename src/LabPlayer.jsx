@@ -61,13 +61,94 @@ function GenericLab({ lab, chrome }) {
       </div>
 
       <section className="canvas">
-        <LabStage
-          night={lab.id === "space"}
-          camera={lab.id === "organs" ? [2.2, 1.5, 5.6] : lab.id === "space" ? [0, 1.4, 6.8] : [4.6, 2.8, 5.4]}
-          lookAt={lab.id === "organs" ? [0, 1.05, 0] : [0, 0.7, 0]}
-        >
-          <TopicScene labId={lab.id} play={play} onOrgan={(id) => window.dispatchEvent(new CustomEvent("organ-tap", { detail: id }))} />
-        </LabStage>
+        {lab.id !== "climate" && lab.id !== "organs" && lab.id !== "world" && lab.id !== "helpers" && lab.id !== "water" && lab.id !== "space" && lab.id !== "clothes" && (
+          <LabStage
+            night={lab.id === "space"}
+            camera={lab.id === "organs" ? [2.2, 1.5, 5.6] : lab.id === "space" ? [0, 1.4, 6.8] : lab.id === "water" ? [2.6, 2.2, 6.2] : [4.6, 2.8, 5.4]}
+            lookAt={lab.id === "organs" ? [0, 1.05, 0] : [0, 0.7, 0]}
+          >
+            <TopicScene
+              labId={lab.id}
+              play={play}
+              onOrgan={(id) => window.dispatchEvent(new CustomEvent("organ-tap", { detail: id }))}
+              onTap={(detail) => window.dispatchEvent(new CustomEvent("lab-tap", { detail }))}
+            />
+          </LabStage>
+        )}
+        {lab.id === "organs" && step !== 1 && (
+          <div className="digest-hero">
+            <div className="digest-stage">
+              <img className="digest-body" src="/labs/body-digest.png" alt="Journey of food inside the body" />
+              <img className="food-waiting" src="/labs/food-rice.png" alt="Rice" />
+            </div>
+          </div>
+        )}
+        {lab.id === "water" && step !== 1 && (
+          <div className="waste-hero tap-hero">
+            <figure>
+              <img src="/labs/tap-drip.png" alt="Dripping tap" />
+              <figcaption>Dripping tap</figcaption>
+            </figure>
+            <figure>
+              <img src="/labs/tap-shut.png" alt="Closed tap" />
+              <figcaption>Closed tap</figcaption>
+            </figure>
+          </div>
+        )}
+        {lab.id === "space" && step !== 1 && (
+          <div className="waste-hero planet-hero">
+            <figure>
+              <img src="/labs/sun.png" alt="Sun" />
+              <figcaption>Sun</figcaption>
+            </figure>
+            {lab.try.items.map((place) => (
+              <figure key={place.id}>
+                <img src={place.image} alt={place.label} />
+                <figcaption>{place.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        {lab.id === "helpers" && step !== 1 && (
+          <div className="waste-hero vehicle-hero">
+            {lab.try.places.map((place) => (
+              <figure key={place.id}>
+                <img src={place.image} alt={place.label} />
+                <figcaption>{place.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        {lab.id === "world" && step !== 1 && (
+          <div className="waste-hero vehicle-hero">
+            {lab.try.bins.map((bin) => (
+              <figure key={bin.id}>
+                <img src={bin.image} alt={bin.label} />
+                <figcaption>{bin.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        {lab.id === "clothes" && step !== 1 && (
+          <div className="waste-hero tap-hero">
+            {lab.try.bins.map((bin) => (
+              <figure key={bin.id}>
+                <img src={bin.image} alt={bin.label} />
+                <figcaption>{bin.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        {lab.id === "climate" && step !== 1 && (
+          <div className="waste-hero">
+            {lab.try.bins.map((bin) => (
+              <figure key={bin.id}>
+                <img src={bin.image} alt={bin.label} />
+                <figcaption>{bin.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
         {step === 0 && (
           <div className="panel">
             <div className="banner-soft">{t.guessHint}</div>
