@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Length & Perimeter</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+  <a class="home-link" href="/?lang=en&subject=maths&sem=math-sem2">← Maths labs</a>
+  <header>
+    <small>AP SCERT • GRADE 5 • MATHS MAGIC • SEMESTER 2</small>
+    <h1>Length & Perimeter</h1>
+    <div id="chapter"></div>
+  </header>
+  <nav id="nav"></nav>
+  <section>
+    <h2 id="heading"></h2>
+    <div id="scene" aria-live="polite"></div>
+  </section>
+  <section id="panel"></section>
+  <footer>Virtual mathematics model • Illustrations are embedded • English narration depends on browser voices</footer>
+</main>
+<script src="sem2.js"></script>
+<script>
+boot({
+  id: "measure",
+  title: { en: "Length & Perimeter", te: "పొడవు & చుట్టుకొలత", hi: "लंबाई और परिमाप" },
+  chapter: { en: "9 · Measurements", te: "9 · కొలతలు", hi: "9 · माप" },
+  modes: {
+    en: ["cm to metres", "Perimeter of a rectangle"],
+    te: ["సెం.మీ. నుండి మీటర్లు", "దీర్ఘచతురస్రం చుట్టుకొలత"],
+    hi: ["सेमी से मीटर", "आयत का परिमाप"],
+  },
+  labelA: { en: "Length (cm or units)", te: "పొడవు (సెం.మీ. లేదా ప్రమాణాలు)", hi: "लंबाई (सेमी या इकाई)" },
+  labelB: { en: "Breadth (units)", te: "వెడల్పు (ప్రమాణాలు)", hi: "चौड़ाई (इकाई)" },
+  hideB: false,
+  a: 250,
+  b: 5,
+  quiz: { en: "How many centimetres make 1 metre?", te: "1 మీటర్‌లో ఎన్ని సెం.మీ.?", hi: "1 मीटर में कितने सेमी होते हैं?" },
+  opts: { en: ["10", "100", "1000"], te: ["10", "100", "1000"], hi: ["10", "100", "1000"] },
+  quizCorrect: 1
+});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

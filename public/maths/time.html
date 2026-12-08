@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clock & Duration</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+  <a class="home-link" href="/?lang=en&subject=maths&sem=math-sem2">← Maths labs</a>
+  <header>
+    <small>AP SCERT • GRADE 5 • MATHS MAGIC • SEMESTER 2</small>
+    <h1>Clock & Duration</h1>
+    <div id="chapter"></div>
+  </header>
+  <nav id="nav"></nav>
+  <section>
+    <h2 id="heading"></h2>
+    <div id="scene" aria-live="polite"></div>
+  </section>
+  <section id="panel"></section>
+  <footer>Virtual mathematics model • Illustrations are embedded • English narration depends on browser voices</footer>
+</main>
+<script src="sem2.js"></script>
+<script>
+boot({
+  id: "time",
+  title: { en: "Clock & Duration", te: "గడియారం & వ్యవధి", hi: "घड़ी और अवधि" },
+  chapter: { en: "10 · Time", te: "10 · సమయం", hi: "10 · समय" },
+  modes: {
+    en: ["Read the clock", "Find the duration"],
+    te: ["గడియారం చదవండి", "వ్యవధి కనుగొనండి"],
+    hi: ["घड़ी पढ़ो", "अवधि निकालो"],
+  },
+  labelA: { en: "Hours", te: "గంటలు", hi: "घंटे" },
+  labelB: { en: "Minutes", te: "నిమిషాలు", hi: "मिनट" },
+  a: 3,
+  b: 15,
+  start: 2,
+  startMin: 10,
+  quiz: { en: "How many minutes are there in 1 hour?", te: "1 గంటలో ఎన్ని నిమిషాలు?", hi: "1 घंटे में कितने मिनट होते हैं?" },
+  opts: { en: ["30", "60", "100"], te: ["30", "60", "100"], hi: ["30", "60", "100"] },
+  quizCorrect: 1
+});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

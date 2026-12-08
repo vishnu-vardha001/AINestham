@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tally to Bar Graph</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+  <a class="home-link" href="/?lang=en&subject=maths&sem=math-sem2">← Maths labs</a>
+  <header>
+    <small>AP SCERT • GRADE 5 • MATHS MAGIC • SEMESTER 2</small>
+    <h1>Tally to Bar Graph</h1>
+    <div id="chapter"></div>
+  </header>
+  <nav id="nav"></nav>
+  <section>
+    <h2 id="heading"></h2>
+    <div id="scene" aria-live="polite"></div>
+  </section>
+  <section id="panel"></section>
+  <footer>Virtual mathematics model • Illustrations are embedded • English narration depends on browser voices</footer>
+</main>
+<script src="sem2.js"></script>
+<script>
+boot({
+  id: "data",
+  title: { en: "Tally to Bar Graph", te: "టాలీ నుండి బార్ గ్రాఫ్", hi: "टैली से दंड आलेख" },
+  chapter: { en: "7 · Data Handling", te: "7 · దత్తాంశ నిర్వహణ", hi: "7 · आँकड़े" },
+  modes: {
+    en: ["Find the total", "Compare the bars"],
+    te: ["మొత్తం కనుగొనండి", "పట్టీలు పోల్చండి"],
+    hi: ["योग निकालो", "बार तुलना करो"],
+  },
+  labelA: { en: "Mangoes", te: "మామిడి", hi: "आम" },
+  labelB: { en: "Bananas", te: "అరటి", hi: "केला" },
+  a: 8,
+  b: 5,
+  quiz: { en: "In a pictograph, if 1 picture = 2 children, 4 pictures mean", te: "చిత్రగ్రాఫ్‌లో 1 చిత్రం = 2 పిల్లలు అయితే 4 చిత్రాలు", hi: "चित्रालेख में 1 चित्र = 2 बच्चे हों तो 4 चित्र" },
+  opts: {
+    en: ["2 children", "4 children", "8 children"],
+    te: ["2 పిల్లలు", "4 పిల్లలు", "8 పిల్లలు"],
+    hi: ["2 बच्चे", "4 बच्चे", "8 बच्चे"],
+  },
+  quizCorrect: 2
+});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

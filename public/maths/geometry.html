@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lines, Angles & Shapes</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+  <a class="home-link" href="/?lang=en&subject=maths&sem=math-sem2">← Maths labs</a>
+  <header>
+    <small>AP SCERT • GRADE 5 • MATHS MAGIC • SEMESTER 2</small>
+    <h1>Lines, Angles & Shapes</h1>
+    <div id="chapter"></div>
+  </header>
+  <nav id="nav"></nav>
+  <section>
+    <h2 id="heading"></h2>
+    <div id="scene" aria-live="polite"></div>
+  </section>
+  <section id="panel"></section>
+  <footer>Virtual mathematics model • Illustrations are embedded • English narration depends on browser voices</footer>
+</main>
+<script src="sem2.js"></script>
+<script>
+boot({
+  id: "geometry",
+  title: { en: "Lines, Angles & Shapes", te: "రేఖలు, కోణాలు & ఆకారాలు", hi: "रेखाएँ, कोण और आकृतियाँ" },
+  chapter: { en: "6 · Geometry", te: "6 · జ్యామితి", hi: "6 · ज्यामिति" },
+  modes: {
+    en: ["Name the angle", "Name the polygon"],
+    te: ["కోణం పేరు", "బహుభుజి పేరు"],
+    hi: ["कोण का नाम", "बहुभुज का नाम"],
+  },
+  labelA: { en: "Angle (°) or sides", te: "కోణం (°) లేదా భుజాలు", hi: "कोण (°) या भुजाएँ" },
+  labelB: "Unused",
+  hideB: true,
+  a: 90,
+  b: 0,
+  quiz: { en: "A right angle measures", te: "లంబకోణం ఎంత?", hi: "समकोण कितना होता है?" },
+  opts: { en: ["45°", "90°", "180°"], te: ["45°", "90°", "180°"], hi: ["45°", "90°", "180°"] },
+  quizCorrect: 1
+});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

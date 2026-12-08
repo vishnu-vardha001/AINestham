@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-const STOPS = [
-  { id: "mouth", label: "Mouth", x: 41.5, y: 22.5, why: "The rice is chewed. Digestion begins here." },
-  { id: "pipe", label: "Food pipe", x: 51, y: 36, why: "The swallowed rice goes down the food pipe." },
-  { id: "stomach", label: "Stomach", x: 54.5, y: 51.5, why: "The stomach mixes the chewed rice into a soft pulp." },
-  { id: "small", label: "Small intestine", x: 50, y: 66, why: "Useful parts of the food go into the blood here." },
-  { id: "large", label: "Large intestine", x: 49, y: 80, why: "Water is taken in. The leftover food disappears as waste leaves." },
-];
+const STOP_POS = {
+  mouth: { x: 41.5, y: 22.5 },
+  pipe: { x: 51, y: 36 },
+  stomach: { x: 54.5, y: 51.5 },
+  small: { x: 50, y: 66 },
+  large: { x: 49, y: 80 },
+};
 
 const WAY = [
   { x: 41.5, y: 22.5 },
@@ -38,7 +38,8 @@ function look(t) {
   return "gone";
 }
 
-export default function DigestTry({ onProgress }) {
+export default function DigestTry({ onProgress, t: copy }) {
+  const STOPS = copy.digestStops.map((stop) => ({ ...stop, ...STOP_POS[stop.id] }));
   const [t, setT] = useState(-1);
   const [run, setRun] = useState(0);
   const frame = useRef(0);
@@ -89,8 +90,8 @@ export default function DigestTry({ onProgress }) {
 
   return (
     <div className="panel digest-panel">
-      <p className="q">Swallow the rice. Watch it travel inside the body.</p>
-      <p className="tiny">Mouth → food pipe → stomach → small intestine → large intestine.</p>
+      <p className="q">{copy.digestPrompt}</p>
+      <p className="tiny">{copy.digestPath}</p>
       <div className="digest-flow">
         <div className="digest-stage">
           <img className="digest-body" src="/labs/body-digest.png" alt="Person showing the journey of food" />
@@ -117,9 +118,9 @@ export default function DigestTry({ onProgress }) {
       </div>
       <div className="row">
         <button className="lock" type="button" onClick={eat} disabled={eating && !done}>
-          {done ? "Swallow again" : eating ? "Rice is moving…" : "Swallow the rice"}
+          {done ? copy.digestAgain : eating ? copy.digestMoving : copy.digestEat}
         </button>
-        <button className="ghost" type="button" onClick={reset}>Reset</button>
+        <button className="ghost" type="button" onClick={reset}>{copy.reset}</button>
       </div>
       <p className="path-line">
         {STOPS.map((stop, i) => (
@@ -130,9 +131,9 @@ export default function DigestTry({ onProgress }) {
         ))}
       </p>
       <div className={`feedback ${done ? "good" : ""}`}>
-        {!eating && "Tap Swallow the rice. Only the rice is eaten. It is chewed, then it disappears at the end."}
+        {!eating && copy.digestStart}
         {eating && !done && here && `${here.label}: ${here.why}`}
-        {done && "The rice was swallowed, chewed, and used. It has disappeared at the end of the path."}
+        {done && copy.digestDone}
       </div>
     </div>
   );

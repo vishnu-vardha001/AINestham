@@ -86,20 +86,20 @@ function GenericLab({ lab, chrome }) {
         {lab.id === "water" && step !== 1 && (
           <div className="waste-hero tap-hero">
             <figure>
-              <img src="/labs/tap-drip.png" alt="Dripping tap" />
-              <figcaption>Dripping tap</figcaption>
+              <img src="/labs/tap-drip.png" alt={t.tapDrip} />
+              <figcaption>{t.tapDrip}</figcaption>
             </figure>
             <figure>
-              <img src="/labs/tap-shut.png" alt="Closed tap" />
-              <figcaption>Closed tap</figcaption>
+              <img src="/labs/tap-shut.png" alt={t.tapShut} />
+              <figcaption>{t.tapShut}</figcaption>
             </figure>
           </div>
         )}
         {lab.id === "space" && step !== 1 && (
           <div className="waste-hero planet-hero">
             <figure>
-              <img src="/labs/sun.png" alt="Sun" />
-              <figcaption>Sun</figcaption>
+              <img src="/labs/sun.png" alt={t.sunLabel} />
+              <figcaption>{t.sunLabel}</figcaption>
             </figure>
             {lab.try.items.map((place) => (
               <figure key={place.id}>
@@ -174,9 +174,9 @@ function GenericLab({ lab, chrome }) {
         {step === 1 && (
           <>
             {lab.try.kind === "digest" ? (
-              <DigestTry onProgress={setPlay} />
+              <DigestTry onProgress={setPlay} t={t} />
             ) : (
-              <TryBoard spec={lab.try} onProgress={setPlay} />
+              <TryBoard spec={lab.try} onProgress={setPlay} t={t} />
             )}
             <div className="panel">
               <button className="lock" type="button" onClick={() => go(2)}>{t.nextWhy}</button>
@@ -186,7 +186,7 @@ function GenericLab({ lab, chrome }) {
 
         {step === 2 && (
           <div className="why">
-            <h2>Why</h2>
+            <h2>{t.whyHeading}</h2>
             <ul>{lab.why.map((line) => <li key={line}>{line}</li>)}</ul>
             <button className="lock" type="button" onClick={() => go(3)}>{t.nextQuiz}</button>
           </div>
@@ -196,7 +196,7 @@ function GenericLab({ lab, chrome }) {
           <div className="panel">
             {!doneQuiz ? (
               <>
-                <p className="tiny">Question {qIndex + 1} of {lab.quiz.length}</p>
+                <p className="tiny">{t.questionN(qIndex + 1, lab.quiz.length)}</p>
                 <p className="q">{item.q}</p>
                 <div className="choices">
                   {item.opts.map((opt, index) => (
@@ -214,7 +214,7 @@ function GenericLab({ lab, chrome }) {
               <div className="badge">
                 <p className="score">{t.score(score, lab.quiz.length)}</p>
                 <h2>{lab.title}</h2>
-                <p>You finished this Class 5 EVS lab.</p>
+                <p>{t.labFinished}</p>
                 <button className="ghost" type="button" onClick={() => { setQIndex(0); setScore(0); setPicked(null); setDoneQuiz(false); }}>{t.tryAgain}</button>
               </div>
             )}

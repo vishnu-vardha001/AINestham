@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 
-export default function TryBoard({ spec, onDone, onProgress }) {
-  if (spec.kind === "sort") return <SortTry spec={spec} onDone={onDone} onProgress={onProgress} />;
-  if (spec.kind === "sequence") return <SequenceTry spec={spec} onDone={onDone} onProgress={onProgress} />;
-  if (spec.kind === "map") return <MapTry spec={spec} onDone={onDone} onProgress={onProgress} />;
-  if (spec.kind === "taps") return <TapsTry spec={spec} onDone={onDone} onProgress={onProgress} />;
+export default function TryBoard({ spec, onDone, onProgress, t }) {
+  if (spec.kind === "sort") return <SortTry spec={spec} onDone={onDone} onProgress={onProgress} t={t} />;
+  if (spec.kind === "sequence") return <SequenceTry spec={spec} onDone={onDone} onProgress={onProgress} t={t} />;
+  if (spec.kind === "map") return <MapTry spec={spec} onDone={onDone} onProgress={onProgress} t={t} />;
+  if (spec.kind === "taps") return <TapsTry spec={spec} onDone={onDone} onProgress={onProgress} t={t} />;
   return null;
+}
+
+function targetWord(spec, t) {
+  if (spec.target === "vehicle") return t.tryTargetVehicle;
+  if (spec.target === "group") return t.tryTargetGroup;
+  return t.tryTargetDustbin;
 }
 
 function Notebook({ lines }) {
@@ -17,14 +23,15 @@ function Notebook({ lines }) {
   );
 }
 
-function SortTry({ spec, onDone, onProgress }) {
+function SortTry({ spec, onDone, onProgress, t }) {
   const [pool, setPool] = useState(spec.items);
   const [placed, setPlaced] = useState({});
   const [pick, setPick] = useState(null);
   const [msg, setMsg] = useState(spec.prompt);
+  const [tone, setTone] = useState("");
   const [notes, setNotes] = useState([]);
   const pictured = spec.pictured || spec.bins.some((bin) => bin.image);
-  const target = spec.target === "vehicle" ? "vehicle" : spec.target === "group" ? "group" : "dustbin";
+  const target = targetWord(spec, t);
 
   function choose(id) {
     setPick(id);
@@ -33,7 +40,8 @@ function SortTry({ spec, onDone, onProgress }) {
 
   function put(binId) {
     if (!pick) {
-      setMsg(pictured ? `Tap a picture first, then tap a ${target}.` : "Tap an item first, then tap a box in the list or in the 3D picture.");
+      setMsg(pictured ? t.tryTapPicThen(target) : t.tryTapItemFirst);
+      setTone("");
       return;
     }
     const item = spec.items.find((row) => row.id === pick);
@@ -43,11 +51,10 @@ function SortTry({ spec, onDone, onProgress }) {
     setPool((current) => current.filter((row) => row.id !== pick));
     setPick(null);
     const binLabel = spec.bins.find((b) => b.id === binId).label;
-    const nextMsg = ok
-      ? `Yes. ${item.label} goes in ${binLabel}.`
-      : `Not that ${target}. ${item.label} belongs on another one.`;
+    const nextMsg = ok ? t.tryYesItem(item.label, binLabel) : t.tryNotTarget(target, item.label);
     setMsg(nextMsg);
-    setNotes((rows) => [...rows, ok ? `Placed ${item.label} in ${binLabel}.` : `Tried ${item.label} in the wrong group.`]);
+    setTone(ok ? "good" : "bad");
+    setNotes((rows) => [...rows, ok ? t.tryPlacedNote(item.label, binLabel) : t.tryTriedWrong(item.label)]);
     const nextCount = Object.keys(nextPlaced).length;
     onProgress?.({ filled: nextCount, lastId: item.id, lastBin: binId, lastOk: ok, pick: null, bins: nextPlaced });
     if (nextCount >= spec.items.length) onDone?.();
@@ -66,6 +73,7 @@ function SortTry({ spec, onDone, onProgress }) {
     setPlaced({});
     setPick(null);
     setMsg(spec.prompt);
+    setTone("");
     setNotes([]);
     onProgress?.({ filled: 0, lastId: null, lastBin: null, lastOk: false, pick: null, bins: {} });
   }
@@ -73,7 +81,7 @@ function SortTry({ spec, onDone, onProgress }) {
   return (
     <div className={`panel ${pictured ? "picture-sort" : ""}`}>
       <p className="q">{spec.prompt}</p>
-      <p className="tiny">{pictured ? `The picture you pick will appear on the ${target} you tap.` : "You can tap a box below, or tap the matching object in the 3D picture."}</p>
+      <p className="tiny">{pictured ? t.tryHintPictured(target) : t.tryHint3d}</p>
       {pictured && (
         <div className={`waste-board ${spec.target === "vehicle" ? "vehicle-board" : ""} ${spec.bins.length === 2 ? "two-bins" : ""}`}>
           {spec.bins.map((bin) => (
@@ -96,7 +104,7 @@ function SortTry({ spec, onDone, onProgress }) {
             {item.label}
           </button>
         ))}
-        {!pool.length && <span className="tiny">{spec.target === "vehicle" ? "All goods are on the vehicles." : spec.target === "group" ? "All cloth pieces are sorted." : "All items are in the bins."}</span>}
+        {!pool.length && <span className="tiny">{spec.target === "vehicle" ? t.tryAllVehicles : spec.target === "group" ? t.tryAllCloth : t.tryAllBins}</span>}
       </div>
       {!pictured && (
         <div className="bins">
@@ -112,9 +120,9 @@ function SortTry({ spec, onDone, onProgress }) {
           ))}
         </div>
       )}
-      <div className={`feedback ${msg.startsWith("Yes") ? "good" : msg.startsWith("Not") ? "bad" : ""}`}>{msg}</div>
+      <div className={`feedback ${tone}`}>{msg}</div>
       <Notebook lines={notes} />
-      <button className="ghost" type="button" onClick={reset}>Reset</button>
+      <button className="ghost" type="button" onClick={reset}>{t.reset}</button>
     </div>
   );
 }
@@ -130,7 +138,7 @@ const ORBIT = {
   nep: { size: 60, w: 100, h: 100, t: "62s", delay: "-30s", z: 1 },
 };
 
-function SolarSky({ spec, done }) {
+function SolarSky({ spec, done, t }) {
   const placed = new Set(done.map((row) => row.id));
   const earthOn = placed.has("ear");
   return (
@@ -185,18 +193,19 @@ function SolarSky({ spec, done }) {
         );
       })}
       <div className="sun-core">
-        <img src={spec.sunImage} alt="Sun" />
-        <span>Sun</span>
+        <img src={spec.sunImage} alt={t.sunLabel} />
+        <span>{t.sunLabel}</span>
       </div>
     </div>
   );
 }
 
-function SequenceTry({ spec, onDone, onProgress }) {
+function SequenceTry({ spec, onDone, onProgress, t }) {
   const shuffled = useMemo(() => [...spec.items].sort(() => Math.random() - 0.5), [spec.items]);
   const [left, setLeft] = useState(shuffled);
   const [done, setDone] = useState([]);
   const [msg, setMsg] = useState(spec.prompt);
+  const [tone, setTone] = useState("");
   const [notes, setNotes] = useState([]);
   const pictured = spec.pictured || spec.items.some((item) => item.image);
   const solar = pictured && spec.sunImage;
@@ -205,9 +214,8 @@ function SequenceTry({ spec, onDone, onProgress }) {
     const nextIndex = done.length;
     const expected = spec.items[nextIndex];
     if (item.id !== expected.id) {
-      setMsg(solar
-        ? "Not yet. Think which planet comes next, counting out from the Sun."
-        : `Not yet. The next one is not “${item.label}”. Think of the order. You can also tap the picture.`);
+      setMsg(solar ? t.tryNotPlanet : t.tryNotOrder(item.label));
+      setTone("bad");
       return;
     }
     const next = [...done, item];
@@ -216,9 +224,8 @@ function SequenceTry({ spec, onDone, onProgress }) {
     const finished = next.length === spec.items.length;
     onProgress?.({ seq: next.length, lastId: item.id, order: next.map((row) => row.id) });
     setNotes((rows) => [...rows, `${next.length}. ${item.label}`]);
-    setMsg(finished
-      ? "That is the full order. Watch them go around the Sun."
-      : `Yes. ${item.label} is going around the Sun. Keep going.`);
+    setTone("good");
+    setMsg(finished ? t.tryFullOrder : t.tryYesPlanet(item.label));
     if (finished) onDone?.();
   }
 
@@ -236,6 +243,7 @@ function SequenceTry({ spec, onDone, onProgress }) {
     setLeft([...spec.items].sort(() => Math.random() - 0.5));
     setDone([]);
     setMsg(spec.prompt);
+    setTone("");
     setNotes([]);
     onProgress?.({ seq: 0, lastId: null, order: [] });
   }
@@ -243,8 +251,8 @@ function SequenceTry({ spec, onDone, onProgress }) {
   return (
     <div className="panel">
       <p className="q">{spec.prompt}</p>
-      <p className="tiny">{solar ? "Tap planet pictures in order from the Sun. Empty rings have no names — look at size, colour and rings." : pictured ? "Tap pictures in order." : "Tap chips below, or tap the matching object in the 3D picture, in order."}</p>
-      {solar && <SolarSky spec={spec} done={done} />}
+      <p className="tiny">{solar ? t.tryHintSolar : pictured ? t.tryHintPictures : t.tryHintSeq}</p>
+      {solar && <SolarSky spec={spec} done={done} t={t} />}
       {!pictured && (
         <ol className="done-list">
           {done.map((item) => <li key={item.id}>{item.label}</li>)}
@@ -258,35 +266,39 @@ function SequenceTry({ spec, onDone, onProgress }) {
           </button>
         ))}
       </div>
-      <div className={`feedback ${msg.startsWith("Yes") || msg.startsWith("That") ? "good" : msg.startsWith("Not") ? "bad" : ""}`}>{msg}</div>
+      <div className={`feedback ${tone}`}>{msg}</div>
       <Notebook lines={notes} />
-      <button className="ghost" type="button" onClick={reset}>Reset</button>
+      <button className="ghost" type="button" onClick={reset}>{t.reset}</button>
     </div>
   );
 }
 
-function MapTry({ spec, onDone, onProgress }) {
+function MapTry({ spec, onDone, onProgress, t }) {
   const [pick, setPick] = useState(null);
   const [slots, setSlots] = useState({});
   const [msg, setMsg] = useState(spec.prompt);
+  const [tone, setTone] = useState("");
   const [notes, setNotes] = useState([]);
   const pictured = spec.pictured || spec.places.some((p) => p.image);
 
   function place(id) {
     if (!pick) {
-      setMsg(pictured ? "Tap a building picture first, then tap its empty plot." : "Tap a building name first, then tap its plot.");
+      setMsg(pictured ? t.tryTapBuilding : t.tryTapName);
+      setTone("");
       return;
     }
     if (pick !== id) {
-      setMsg("That plot is for a different place. Try again.");
+      setMsg(t.tryWrongPlot);
+      setTone("bad");
       return;
     }
     const next = { ...slots, [id]: pick };
     setSlots(next);
     setPick(null);
     const label = spec.places.find((p) => p.id === id).label;
-    setMsg(`Yes. The ${label} belongs here.`);
-    setNotes((rows) => [...rows, `Placed the ${label}.`]);
+    setMsg(t.tryYesPlace(label));
+    setTone("good");
+    setNotes((rows) => [...rows, t.tryPlacedPlace(label)]);
     onProgress?.({ placed: next });
     if (spec.places.every((p) => next[p.id] === p.id)) onDone?.();
   }
@@ -303,6 +315,7 @@ function MapTry({ spec, onDone, onProgress }) {
     setPick(null);
     setSlots({});
     setMsg(spec.prompt);
+    setTone("");
     setNotes([]);
     onProgress?.({ placed: {} });
   }
@@ -310,7 +323,7 @@ function MapTry({ spec, onDone, onProgress }) {
   return (
     <div className="panel">
       <p className="q">{spec.prompt}</p>
-      <p className="tiny">{pictured ? "Tap a building, then tap its empty plot on the village. The building stays on the map." : "Tap a name, then tap the matching plot."}</p>
+      <p className="tiny">{pictured ? t.tryHintVillage : t.tryHintPlot}</p>
       {pictured && (
         <div className="village-land">
           <VillageBackdrop />
@@ -347,21 +360,21 @@ function MapTry({ spec, onDone, onProgress }) {
             {p.label}
           </button>
         ))}
-        {spec.places.every((p) => slots[p.id]) && <span className="tiny">The village is built. Every helper has a place.</span>}
+        {spec.places.every((p) => slots[p.id]) && <span className="tiny">{t.tryVillageBuilt}</span>}
       </div>
       {!pictured && (
         <div className="village">
           {spec.places.map((p) => (
             <button key={p.id} className={`plot ${slots[p.id] === p.id ? "ok" : ""}`} type="button" onClick={() => place(p.id)}>
               <span>{p.clue}</span>
-              <strong>{slots[p.id] ? spec.places.find((x) => x.id === slots[p.id])?.label : "Empty plot"}</strong>
+              <strong>{slots[p.id] ? spec.places.find((x) => x.id === slots[p.id])?.label : t.emptyPlot}</strong>
             </button>
           ))}
         </div>
       )}
-      <div className={`feedback ${msg.startsWith("Yes") ? "good" : ""}`}>{msg}</div>
+      <div className={`feedback ${tone}`}>{msg}</div>
       <Notebook lines={notes} />
-      <button className="ghost" type="button" onClick={reset}>Reset</button>
+      <button className="ghost" type="button" onClick={reset}>{t.reset}</button>
     </div>
   );
 }
@@ -387,8 +400,8 @@ function VillageBackdrop() {
       <path d="M-40 250 C 160 200, 240 310, 430 255 S 720 175, 1040 270" fill="none" stroke="#a67c4a" strokeWidth="58" strokeLinecap="round" />
       <path d="M-40 250 C 160 200, 240 310, 430 255 S 720 175, 1040 270" fill="none" stroke="#d2b48c" strokeWidth="40" strokeLinecap="round" />
       <path d="M-40 250 C 160 200, 240 310, 430 255 S 720 175, 1040 270" fill="none" stroke="#fff8e8" strokeWidth="3" strokeDasharray="16 18" strokeLinecap="round" opacity="0.7" />
-      <ellipse cx="880" cy="340" rx="70" ry="38" fill="#5eb3d4" />
-      <ellipse cx="900" cy="332" rx="48" ry="24" fill="#7ecce6" opacity="0.7" />
+      <ellipse cx="955" cy="372" rx="52" ry="28" fill="#5eb3d4" />
+      <ellipse cx="968" cy="366" rx="34" ry="16" fill="#7ecce6" opacity="0.7" />
       <Tree x="40" y="18" s="0.9" />
       <Tree x="95" y="8" s="1.15" />
       <Tree x="170" y="4" s="0.75" />
@@ -401,21 +414,20 @@ function VillageBackdrop() {
       <Tree x="970" y="70" s="0.85" />
       <Tree x="980" y="150" s="0.7" />
       <Tree x="20" y="160" s="0.8" />
-      <Tree x="8" y="250" s="1" />
-      <Tree x="55" y="310" s="0.85" />
-      <Tree x="140" y="340" s="0.7" />
+      <Tree x="8" y="250" s="0.75" />
+      <Tree x="4" y="330" s="0.7" />
       <Tree x="280" y="350" s="0.95" />
       <Tree x="400" y="345" s="0.8" />
       <Tree x="520" y="355" s="1.05" />
-      <Tree x="640" y="340" s="0.75" />
-      <Tree x="760" y="350" s="0.9" />
-      <Tree x="20" y="380" s="0.65" />
+      <Tree x="720" y="355" s="0.7" />
+      <Tree x="830" y="360" s="0.75" />
+      <Tree x="20" y="390" s="0.5" />
       <Tree x="980" y="300" s="0.9" />
     </svg>
   );
 }
 
-function TapsTry({ spec, onDone, onProgress }) {
+function TapsTry({ spec, onDone, onProgress, t }) {
   const [open, setOpen] = useState(() => Array(spec.taps).fill(true));
   const [notes, setNotes] = useState([]);
   const closedCount = open.filter((v) => !v).length;
@@ -428,7 +440,7 @@ function TapsTry({ spec, onDone, onProgress }) {
       next[index] = false;
       const closedFlags = next.map((isOpen) => !isOpen);
       onProgress?.({ closed: closedFlags });
-      setNotes((rows) => [...rows, `Closed tap ${index + 1}. About ${(closedFlags.filter(Boolean).length) * 18} litres saved in this story.`]);
+      setNotes((rows) => [...rows, t.tryClosedTap(index + 1, closedFlags.filter(Boolean).length * 18)]);
       if (next.every((v) => !v)) onDone?.();
       return next;
     });
@@ -452,25 +464,25 @@ function TapsTry({ spec, onDone, onProgress }) {
   return (
     <div className="panel">
       <p className="q">{spec.prompt}</p>
-      <p className="tiny">{pictured ? "Tap each dripping tap. It closes, and the tank fills a little. Amounts are a classroom story, not a real meter." : "Tap a dripping tap below or in the 3D picture. The tank fills with saved water. Amounts are a classroom story, not a real meter."}</p>
+      <p className="tiny">{pictured ? t.tryTapDrip : t.tryTapDrip3d}</p>
       {pictured && (
         <div className="save-tank" aria-hidden="true">
           <div className="save-water" style={{ height: `${12 + closedCount * 22}%` }} />
-          <span>{saved} L saved</span>
+          <span>{t.trySavedLitres(saved)}</span>
         </div>
       )}
       <div className={`taps ${pictured ? "picture-taps" : ""}`}>
         {open.map((isOpen, index) => (
           <button key={index} className={`tap ${isOpen ? "drip" : "shut"} ${pictured ? "pic-tap" : ""}`} type="button" onClick={() => isOpen && close(index)}>
             {pictured && <img src={isOpen ? spec.dripImage : spec.shutImage} alt="" />}
-            <span>{isOpen ? "Drip" : "Closed"}</span>
-            Tap {index + 1}
+            <span>{isOpen ? t.tryDrip : t.tryClosed}</span>
+            {t.tryTapN(index + 1)}
           </button>
         ))}
       </div>
-      <div className="feedback good">{closedCount} of {spec.taps} taps closed · about {saved} litres saved in the story</div>
+      <div className="feedback good">{t.tryTapsClosed(closedCount, spec.taps, saved)}</div>
       <Notebook lines={notes} />
-      <button className="ghost" type="button" onClick={reset}>Reset</button>
+      <button className="ghost" type="button" onClick={reset}>{t.reset}</button>
     </div>
   );
 }

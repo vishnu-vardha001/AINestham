@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fold & Shade Fractions</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+  <a class="home-link" href="/?lang=en&subject=maths&sem=math-sem2">← Maths labs</a>
+  <header>
+    <small>AP SCERT • GRADE 5 • MATHS MAGIC • SEMESTER 2</small>
+    <h1>Fold & Shade Fractions</h1>
+    <div id="chapter"></div>
+  </header>
+  <nav id="nav"></nav>
+  <section>
+    <h2 id="heading"></h2>
+    <div id="scene" aria-live="polite"></div>
+  </section>
+  <section id="panel"></section>
+  <footer>Virtual mathematics model • Illustrations are embedded • English narration depends on browser voices</footer>
+</main>
+<script src="sem2.js"></script>
+<script>
+boot({
+  id: "fractions",
+  title: { en: "Fold & Shade Fractions", te: "మడత & షేడ్ భిన్నాలు", hi: "मोड़ो और भिन्न छायांकित करो" },
+  chapter: { en: "8 · Fractions", te: "8 · భిన్నాలు", hi: "8 · भिन्न" },
+  modes: {
+    en: ["Shade the fraction", "Simplify / equivalent"],
+    te: ["భిన్నం రంగు వేయండి", "సరళం / సమాన భిన్నం"],
+    hi: ["भिन्न छायांकित करो", "सरल / समतुल्य"],
+  },
+  labelA: { en: "Numerator", te: "లవం", hi: "अंश" },
+  labelB: { en: "Denominator", te: "హారం", hi: "हर" },
+  a: 2,
+  b: 6,
+  quiz: { en: "Which fraction is equivalent to 1/2?", te: "1/2కి సమాన భిన్నం ఏది?", hi: "1/2 के बराबर भिन्न कौन सी है?" },
+  opts: { en: ["2/3", "2/4", "3/5"], te: ["2/3", "2/4", "3/5"], hi: ["2/3", "2/4", "3/5"] },
+  quizCorrect: 1
+});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

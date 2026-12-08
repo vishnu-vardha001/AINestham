@@ -174,6 +174,49 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 .meter { height: 8px; border-radius: 99px; background: #efe6d8; overflow: hidden; }
 .meter i { display: block; height: 100%; background: var(--teal); }
 .sem-card.sem2 .meter i { background: var(--clay); }
+.sem-card.maths-card { background: linear-gradient(160deg, #fffdf8 0%, #eaf6f4 100%); }
+.sem-card.maths-card .sem-no { color: #146e72; font-size: 48px; }
+.maths-app { background: #eaf6f4; }
+.maths-hub h1 { text-align: center; color: #173c40; }
+.maths-kicker {
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  color: #527575;
+  margin: 8px 0 4px;
+}
+.maths-hub .sub { text-align: center; margin-bottom: 18px; }
+.maths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.maths-tile {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: #173c40;
+  box-shadow: 0 2px 8px #0002;
+  font-weight: 600;
+}
+.maths-tile:hover { transform: translateY(-2px); }
+.maths-tile span {
+  background: #146e72;
+  color: #fff;
+  border-radius: 50%;
+  min-width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.maths-tile strong { display: block; font-size: 16px; }
+.maths-tile small { display: block; color: #527575; font-weight: 600; }
 
 .page-head {
   display: flex;
@@ -393,7 +436,7 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 .village-deco.people { left: 18%; top: 38%; width: 9%; z-index: 3; }
 .village-deco.kids { left: 48%; top: 54%; width: 9%; z-index: 3; }
 .village-deco.cart { left: 26%; top: 50%; width: 16%; z-index: 3; }
-.village-deco.animals { left: 84%; top: 76%; width: 11%; }
+.village-deco.animals { left: 80%; top: 78%; width: 10%; }
 .village-deco.cows { left: 36%; top: 74%; width: 16%; }
 .village-deco.hens { left: 40%; top: 16%; width: 9%; }
 .village-deco.pets { left: 62%; top: 18%; width: 8%; }
@@ -870,6 +913,121 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 .pack-row span { flex: 1; font-weight: 700; min-width: 140px; }
 .pack-ok { color: #1f7a4d; font-size: 13px; }
 .pack-bad { color: #b42318; font-size: 13px; }
+.street-stage {
+  position: relative;
+  height: 430px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    linear-gradient(#74c3e8 0%, #d8f1fb 32%, transparent 32%),
+    linear-gradient(#d4ee9a 32%, #b7d47a 100%);
+}
+.street-zebra,
+.street-light,
+.street-ped,
+.street-car,
+.street-people {
+  background: transparent;
+  pointer-events: none;
+}
+.street-scene {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 12%;
+  bottom: 0;
+  z-index: 2;
+}
+.street-zebra {
+  position: absolute;
+  inset: 0 0 6% 0;
+  width: 100%;
+  height: 94%;
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 1;
+}
+.street-light {
+  position: absolute;
+  left: 0.5%;
+  top: 4%;
+  height: 54%;
+  z-index: 6;
+  object-fit: contain;
+}
+.street-ped {
+  position: absolute;
+  right: 1.5%;
+  top: auto;
+  bottom: 34%;
+  height: 22%;
+  z-index: 6;
+  object-fit: contain;
+}
+.street-car {
+  position: absolute;
+  top: auto;
+  z-index: 3;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 5px rgba(40, 50, 40, 0.22));
+}
+.street-car.far {
+  left: 38%;
+  width: 13%;
+  bottom: 76%;
+}
+.street-car.near {
+  left: 24%;
+  width: 14%;
+  bottom: 73%;
+}
+.street-car.drive.far { left: 40%; bottom: 78%; width: 12%; }
+.street-car.drive.near { left: 26%; bottom: 75%; width: 13%; }
+.street-car.halt.far { left: 38%; bottom: 76%; width: 13%; }
+.street-car.halt.near { left: 24%; bottom: 73%; width: 14%; }
+.street-people {
+  position: absolute;
+  z-index: 5;
+  object-fit: contain;
+  object-position: bottom center;
+  width: auto;
+}
+.street-people.wait {
+  left: -2%;
+  right: auto;
+  bottom: 3%;
+  height: 44%;
+  width: 24%;
+}
+.street-people.cross {
+  left: 22%;
+  bottom: 5%;
+  height: 54%;
+  width: 42%;
+}
+.street-people.run {
+  left: 30%;
+  bottom: 10%;
+  height: 40%;
+  width: 28%;
+}
+.pic-row { align-items: flex-end; }
+.pic-signal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 88px;
+  border: 2px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px;
+  font-weight: 800;
+  font-size: 11px;
+}
+.pic-signal img { height: 72px; object-fit: contain; }
+.pic-signal.on { border-color: #c9a227; background: #fff4c8; }
 .road-board { position: relative; background: #d7eef8; overflow: hidden; }
 .road-board svg { width: 100%; height: 390px; display: block; }
 .road-traffic {
@@ -968,11 +1126,21 @@ h1, h2, .wordmark strong { font-family: Fraunces, "Noto Sans Telugu", "Noto Sans
 }
 .person-chip.wait { color: #b42318; }
 .person-chip.walk { color: #1f7a4d; }
+.street-caption {
+  margin: 0 8px 10px;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 800;
+}
+.street-caption.bad { background: #fff1ef; color: #b42318; }
+.street-caption.good { background: #e8faf3; color: #1f7a4d; }
 .street-banner {
   position: absolute;
   left: 16px;
   right: 16px;
-  bottom: 16px;
+  top: 10px;
+  bottom: auto;
+  z-index: 8;
   border-radius: 14px;
   padding: 10px 12px;
   font-weight: 800;
