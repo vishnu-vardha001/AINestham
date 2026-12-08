@@ -94,14 +94,14 @@ export default function DigestTry({ onProgress, t: copy }) {
       <p className="tiny">{copy.digestPath}</p>
       <div className="digest-flow">
         <div className="digest-stage">
-          <img className="digest-body" src="/labs/body-digest.png" alt="Person showing the journey of food" />
+          <img className="digest-body" src="/labs/body-digest.webp" alt="Person showing the journey of food" />
           {!eating && (
-            <img className="food-waiting" src="/labs/food-rice.png" alt="Rice ready to swallow" />
+            <img className="food-waiting" src="/labs/food-rice.webp" alt="Rice ready to swallow" />
           )}
           {food && form !== "gone" && (
             <img
               className={`food-travelling ${form === "chewed" ? "chewed" : ""}`}
-              src="/labs/food-rice.png"
+              src="/labs/food-rice.webp"
               alt={form === "whole" ? "Rice being swallowed" : "Chewed rice"}
               style={{ left: `${food.x}%`, top: `${food.y}%`, width: size, height: size, opacity: fade }}
             />

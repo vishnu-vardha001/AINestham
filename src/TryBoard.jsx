@@ -327,15 +327,15 @@ function MapTry({ spec, onDone, onProgress, t }) {
       {pictured && (
         <div className="village-land">
           <VillageBackdrop />
-          <img className="village-deco house-a" src="/labs/village-house.png" alt="" />
-          <img className="village-deco house-b" src="/labs/village-house.png" alt="" />
-          <img className="village-deco people" src="/labs/village-people.png" alt="" />
-          <img className="village-deco kids" src="/labs/village-kids.png" alt="" />
-          <img className="village-deco cart" src="/labs/village-cart.png" alt="" />
-          <img className="village-deco animals" src="/labs/village-animals.png" alt="" />
-          <img className="village-deco cows" src="/labs/village-cows.png" alt="" />
-          <img className="village-deco hens" src="/labs/village-hens.png" alt="" />
-          <img className="village-deco pets" src="/labs/village-pets.png" alt="" />
+          <img className="village-deco house-a" src="/labs/village-house.webp" alt="" />
+          <img className="village-deco house-b" src="/labs/village-house.webp" alt="" />
+          <img className="village-deco people" src="/labs/village-people.webp" alt="" />
+          <img className="village-deco kids" src="/labs/village-kids.webp" alt="" />
+          <img className="village-deco cart" src="/labs/village-cart.webp" alt="" />
+          <img className="village-deco animals" src="/labs/village-animals.webp" alt="" />
+          <img className="village-deco cows" src="/labs/village-cows.webp" alt="" />
+          <img className="village-deco hens" src="/labs/village-hens.webp" alt="" />
+          <img className="village-deco pets" src="/labs/village-pets.webp" alt="" />
           {spec.places.map((p) => (
             <button
               key={p.id}

@@ -78,19 +78,19 @@ function GenericLab({ lab, chrome }) {
         {lab.id === "organs" && step !== 1 && (
           <div className="digest-hero">
             <div className="digest-stage">
-              <img className="digest-body" src="/labs/body-digest.png" alt="Journey of food inside the body" />
-              <img className="food-waiting" src="/labs/food-rice.png" alt="Rice" />
+              <img className="digest-body" src="/labs/body-digest.webp" alt="Journey of food inside the body" />
+              <img className="food-waiting" src="/labs/food-rice.webp" alt="Rice" />
             </div>
           </div>
         )}
         {lab.id === "water" && step !== 1 && (
           <div className="waste-hero tap-hero">
             <figure>
-              <img src="/labs/tap-drip.png" alt={t.tapDrip} />
+              <img src="/labs/tap-drip.webp" alt={t.tapDrip} />
               <figcaption>{t.tapDrip}</figcaption>
             </figure>
             <figure>
-              <img src="/labs/tap-shut.png" alt={t.tapShut} />
+              <img src="/labs/tap-shut.webp" alt={t.tapShut} />
               <figcaption>{t.tapShut}</figcaption>
             </figure>
           </div>
@@ -98,7 +98,7 @@ function GenericLab({ lab, chrome }) {
         {lab.id === "space" && step !== 1 && (
           <div className="waste-hero planet-hero">
             <figure>
-              <img src="/labs/sun.png" alt={t.sunLabel} />
+              <img src="/labs/sun.webp" alt={t.sunLabel} />
               <figcaption>{t.sunLabel}</figcaption>
             </figure>
             {lab.try.items.map((place) => (

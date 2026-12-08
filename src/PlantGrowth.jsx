@@ -38,12 +38,12 @@ const MESSAGES = {
 };
 
 const POT = {
-  seed: "/labs/pot-seed.jpg?v=2",
-  healthy: "/labs/pot-healthy.jpg?v=3",
-  dry: "/labs/pot-dry.jpg?v=2",
-  flood: "/labs/pot-flood.jpg?v=3",
-  dark: "/labs/pot-dark.jpg?v=3",
-  yellow: "/labs/pot-yellow.jpg?v=3",
+  seed: "/labs/pot-seed.webp?v=2",
+  healthy: "/labs/pot-healthy.webp?v=3",
+  dry: "/labs/pot-dry.webp?v=2",
+  flood: "/labs/pot-flood.webp?v=3",
+  dark: "/labs/pot-dark.webp?v=3",
+  yellow: "/labs/pot-yellow.webp?v=3",
 };
 
 function potPhoto(water, compost, light, day) {

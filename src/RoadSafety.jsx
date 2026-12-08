@@ -145,9 +145,9 @@ export default function RoadSafety({ chrome }) {
                   <div className="row pic-row">
                     <span className="label">{t.roadVehicleLight}</span>
                     {[
-                      ["red", "/labs/light-red.png", t.roadRedStop],
-                      ["amber", "/labs/light-amber.png", t.roadAmberWait],
-                      ["green", "/labs/light-green.png", t.roadGreenGo],
+                      ["red", "/labs/light-red.webp", t.roadRedStop],
+                      ["amber", "/labs/light-amber.webp", t.roadAmberWait],
+                      ["green", "/labs/light-green.webp", t.roadGreenGo],
                     ].map(([color, src, label]) => (
                       <button key={color} className={`pic-signal ${vehicle === color ? "on" : ""}`} type="button" onClick={() => { setVehicle(color); setChoice(""); setMessage(color === "red" ? t.roadMsgRed : color === "amber" ? t.roadMsgAmber : t.roadMsgGreen); setTone(color === "red" ? "good" : ""); }}>
                         <img src={src} alt="" />
@@ -158,11 +158,11 @@ export default function RoadSafety({ chrome }) {
                   <div className="row pic-row">
                     <span className="label">{t.roadPeopleSignal}</span>
                     <button className={`pic-signal ${walker === "wait" ? "on" : ""}`} type="button" onClick={() => { setWalker("wait"); setChoice(""); setMessage(t.roadMsgWaitStand); setTone("good"); }}>
-                      <img src="/labs/ped-wait.png" alt="" />
+                      <img src="/labs/ped-wait.webp" alt="" />
                       {t.roadWait}
                     </button>
                     <button className={`pic-signal ${walker === "walk" ? "on" : ""}`} type="button" onClick={() => { setWalker("walk"); setChoice(""); setMessage(t.roadMsgWalkGo); setTone("good"); }}>
-                      <img src="/labs/ped-walk.png" alt="" />
+                      <img src="/labs/ped-walk.webp" alt="" />
                       {t.roadWalk}
                     </button>
                   </div>
@@ -280,23 +280,23 @@ function PicturedStreet({ t, vehicle, walker, accident, safeCross, choice }) {
   const carsGo = (vehicle === "green" || vehicle === "amber") && !safeCross;
   const familyCross = choice === "cross";
   const people = choice === "run"
-    ? { src: "/labs/boy-run-only.png", pose: "run" }
+    ? { src: "/labs/boy-run-only.webp", pose: "run" }
     : familyCross
-      ? { src: "/labs/people-walk-same.png", pose: "cross" }
-      : { src: "/labs/people-wait-only.png", pose: "wait" };
-  const carA = carsGo ? "/labs/car-go-left.png?v=8" : "/labs/car-stop-left.png?v=8";
-  const carB = carsGo ? "/labs/car-go-left-2.png?v=8" : "/labs/car-stop-left-2.png?v=8";
+      ? { src: "/labs/people-walk-same.webp", pose: "cross" }
+      : { src: "/labs/people-wait-only.webp", pose: "wait" };
+  const carA = carsGo ? "/labs/car-go-left.webp?v=8" : "/labs/car-stop-left.webp?v=8";
+  const carB = carsGo ? "/labs/car-go-left-2.webp?v=8" : "/labs/car-stop-left-2.webp?v=8";
   return (
     <div className="street-block">
       <div className={`street-stage ${accident ? "danger" : safeCross ? "safe" : ""}`}>
         <div className="street-scene">
-          <img className="street-zebra" src="/labs/road-zebra.png?v=7" alt="" />
+          <img className="street-zebra" src="/labs/road-zebra.webp?v=7" alt="" />
           <img className={`street-car far ${carsGo ? "drive" : "halt"}`} src={carB} alt="" />
           <img className={`street-car near ${carsGo ? "drive" : "halt"}`} src={carA} alt="" />
           <img className={`street-people ${people.pose}`} src={`${people.src}?v=11`} alt="" />
         </div>
-        <img className="street-light" src={`/labs/light-${vehicle}.png?v=7`} alt="" />
-        <img className="street-ped" src={walker === "walk" ? "/labs/ped-walk.png?v=7" : "/labs/ped-wait.png?v=7"} alt="" />
+        <img className="street-light" src={`/labs/light-${vehicle}.webp?v=7`} alt="" />
+        <img className="street-ped" src={walker === "walk" ? "/labs/ped-walk.webp?v=7" : "/labs/ped-wait.webp?v=7"} alt="" />
       </div>
       {accident && <div className="street-caption bad">{t.roadUnsafe}</div>}
       {safeCross && <div className="street-caption good">{t.roadSafe}</div>}
